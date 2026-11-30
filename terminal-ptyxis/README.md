@@ -18,3 +18,4 @@ Rather than embedding LLM weights inside the GTK4 GUI process, `uGPT` forks Ptyx
 mkdir -p ~/.config
 printf 'org.ugpt.Terminal.desktop\n' > ~/.config/ubuntu-xdg-terminals.list
 ```
+

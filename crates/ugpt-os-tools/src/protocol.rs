@@ -167,3 +167,4 @@ pub enum DaemonResponse {
     GuideResult { guide: Option<GuideCard>, next_step_nudge: Option<String> },
     Error { message: String },
 }
+

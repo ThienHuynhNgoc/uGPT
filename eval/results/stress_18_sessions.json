@@ -8,13 +8,13 @@
     "claude_tool_child_sessions": 4,
     "claude_delegated_agent_sessions": 4
   },
-  "llm_model": "mlx-community/Qwen3.5-4B-MLX-4bit",
-  "wall_time_s": 5.136,
-  "ugptd_rss_mb": 17.33,
-  "shared_llm_rss_mb": 3287.08,
-  "total_combined_rss_mb": 3304.41,
+  "llm_model": "gemma-4-E2B-it-Q4_K_M.gguf",
+  "wall_time_s": 3.154,
+  "ugptd_rss_mb": 17.48,
+  "shared_llm_rss_mb": 4383.48,
+  "total_combined_rss_mb": 4400.96,
   "stage0_shell_bypass_all_zero_slm": true,
-  "stage0_avg_route_ms": 0.7592,
+  "stage0_avg_route_ms": 0.8376,
   "slm_dispatched_count": 6,
   "safety_tier3_refused": true,
   "p0_error_guide_triggered": true,
@@ -22,8 +22,8 @@
   "cascading_kill_removed_5_sessions": true,
   "daemon_status": {
     "kind": "status",
-    "pid": 71435,
-    "daemon_rss_kb": 17744,
+    "pid": 78100,
+    "daemon_rss_kb": 17904,
     "active_sessions": 18,
     "max_slm_slots": 6,
     "busy_slm_slots": 0,
@@ -33,24 +33,24 @@
     "total_p1_user_agents": 2,
     "total_p2_delegated_agents": 3,
     "llm_endpoint": "http://127.0.0.1:8081/v1",
-    "llm_model": "mlx-community/Qwen3.5-4B-MLX-4bit",
+    "llm_model": "gemma-4-E2B-it-Q4_K_M.gguf",
     "svm_loaded": true,
     "active_alerts": []
   },
   "results": [
     {
       "role": "user_shell_6x",
-      "session_id": "ugpt_95acc45d",
+      "session_id": "ugpt_b757fdeb",
       "priority": 1,
       "input": "uname -a",
       "response": {
         "kind": "input_result",
-        "session_id": "ugpt_95acc45d",
+        "session_id": "ugpt_b757fdeb",
         "route": {
           "intent": "EXEC_SHELL",
           "confidence": 0.99,
           "stage": "stage0_deterministic",
-          "latency_ms": 3.348584,
+          "latency_ms": 3.4485829999999997,
           "detected_images": [],
           "risk_tier": "TIER_0_READ_ONLY"
         },
@@ -64,143 +64,143 @@
         "next_step_nudge": null,
         "blocked_by_policy": null,
         "slot_wait_ms": 0.0,
-        "total_ms": 9.811375,
+        "total_ms": 12.712207999999999,
         "metadata": {}
       }
     },
     {
       "role": "user_shell_6x",
-      "session_id": "ugpt_8f96b364",
+      "session_id": "ugpt_3cc14396",
       "priority": 1,
       "input": "ls -la crates/",
       "response": {
         "kind": "input_result",
-        "session_id": "ugpt_8f96b364",
+        "session_id": "ugpt_3cc14396",
         "route": {
           "intent": "EXEC_SHELL",
           "confidence": 0.99,
           "stage": "stage0_deterministic",
-          "latency_ms": 3.28925,
+          "latency_ms": 3.3610409999999997,
           "detected_images": [],
           "risk_tier": "TIER_0_READ_ONLY"
         },
         "executed_shell": true,
         "used_slm": false,
         "exit_code": 0,
-        "stdout": "total 0\ndrwxr-xr-x@  6 whitewolf21  staff  192 Dec  1 01:37 .\ndrwxr-xr-x@ 17 whitewolf21  staff  544 Dec  1 01:41 ..\ndrwxr-xr-x@  4 whitewolf21  staff  128 Dec  1 01:38 ugpt-cli\ndrwxr-xr-x@  4 whitewolf21  staff  128 Dec  1 01:34 ugpt-os-tools\ndrwxr-xr-x@  4 whitewolf21  staff  128 Dec  1 01:37 ugpt-sh\ndrwxr-xr-x@  4 whitewolf21  staff  128 Dec  1 01:36 ugptd\n",
+        "stdout": "total 0\ndrwxr-xr-x@  6 whitewolf21  staff  192 Dec  1 01:56 .\ndrwxr-xr-x@ 19 whitewolf21  staff  608 Dec  1 01:57 ..\ndrwxr-xr-x@  4 whitewolf21  staff  128 Dec  1 01:56 ugpt-cli\ndrwxr-xr-x@  4 whitewolf21  staff  128 Dec  1 01:56 ugpt-os-tools\ndrwxr-xr-x@  4 whitewolf21  staff  128 Dec  1 01:56 ugpt-sh\ndrwxr-xr-x@  4 whitewolf21  staff  128 Dec  1 01:56 ugptd\n",
         "stderr": "",
         "agent_reply": null,
         "guide": null,
         "next_step_nudge": null,
         "blocked_by_policy": null,
         "slot_wait_ms": 0.0,
-        "total_ms": 11.922958000000001,
+        "total_ms": 13.945,
         "metadata": {}
       }
     },
     {
       "role": "user_shell_6x",
-      "session_id": "ugpt_06114220",
+      "session_id": "ugpt_37a68fa0",
       "priority": 1,
       "input": "df -h /",
       "response": {
         "kind": "input_result",
-        "session_id": "ugpt_06114220",
+        "session_id": "ugpt_37a68fa0",
         "route": {
           "intent": "EXEC_SHELL",
           "confidence": 0.99,
           "stage": "stage0_deterministic",
-          "latency_ms": 0.015208000000000001,
+          "latency_ms": 0.027125,
           "detected_images": [],
           "risk_tier": "TIER_0_READ_ONLY"
         },
         "executed_shell": true,
         "used_slm": false,
         "exit_code": 0,
-        "stdout": "Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s1s1   460Gi    13Gi   217Gi     6%    484k  2.3G    0%   /\n",
+        "stdout": "Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s1s1   460Gi    13Gi   204Gi     6%    484k  2.1G    0%   /\n",
         "stderr": "",
         "agent_reply": null,
         "guide": null,
         "next_step_nudge": null,
         "blocked_by_policy": null,
         "slot_wait_ms": 0.0,
-        "total_ms": 5.745,
+        "total_ms": 8.422708,
         "metadata": {}
       }
     },
     {
       "role": "user_shell_6x",
-      "session_id": "ugpt_1f5e8d6e",
+      "session_id": "ugpt_373f714b",
       "priority": 1,
       "input": "ps aux | head -n 5",
       "response": {
         "kind": "input_result",
-        "session_id": "ugpt_1f5e8d6e",
+        "session_id": "ugpt_373f714b",
         "route": {
           "intent": "EXEC_SHELL",
           "confidence": 0.99,
           "stage": "stage0_deterministic",
-          "latency_ms": 0.06904199999999999,
+          "latency_ms": 0.036416,
           "detected_images": [],
           "risk_tier": "TIER_0_READ_ONLY"
         },
         "executed_shell": true,
         "used_slm": false,
         "exit_code": 0,
-        "stdout": "USER               PID  %CPU %MEM      VSZ    RSS   TT  STAT STARTED      TIME COMMAND\nwhitewolf21        752  99.4  0.1 488889344  43120   ??  R    20Nov26 485:55.62 /System/Library/PrivateFrameworks/FileProvider.framework/Support/fileproviderd\n_windowserver      427  31.7  0.3 489907104  92544   ??  Ss   20Nov26 1403:30.24 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer -daemon\nwhitewolf21      81410  31.0  0.2 488915664  50736   ??  S    22Nov26 142:47.21 /System/Library/PrivateFrameworks/iCloudDriveCore.framework/Versions/A/Support/bird\nwhitewolf21      11690  21.3  0.1 489036576  44240   ??  S    Sun07AM  11:57.28 /System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd\n",
+        "stdout": "USER               PID  %CPU %MEM      VSZ    RSS   TT  STAT STARTED      TIME COMMAND\n_windowserver      427  42.2  0.3 489914992 101312   ??  Ss   20Nov26 1409:16.39 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer -daemon\nroot             73691  16.9  0.0 488856976   8832   ??  Ss   Mon12AM   0:06.02 /System/Library/PrivateFrameworks/XprotectFramework.framework/Versions/A/XPCServices/XprotectService.xpc/Contents/MacOS/XprotectService\nwhitewolf21      39301  15.7  0.9 1944238208 286944   ??  S    Tue11AM  47:48.63 /Applications/Antigravity IDE.app/Contents/Frameworks/Antigravity IDE Helper (Renderer).app/Contents/MacOS/Antigravity IDE Helper (Renderer) --type=renderer --user-data-dir=/Users/whitewolf21/Library/Application Support/Antigravity IDE --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file --cors-schemes=vscode-webview,vscode-file --fetch-schemes=vscode-webview,vscode-file --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --app-path=/Applications/Antigravity IDE.app/Contents/Resources/app --enable-sandbox --enable-blink-features=HighlightAPI --disable-blink-features=FontMatchingCTMigration,StandardizedBrowserZoom, --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=70 --time-ticks-at-unix-epoch=-1795128467326915 --launch-time-ticks=365120068148 --shared-files --field-trial-handle=1718379636,r,6063823207996659790,13201527563350881467,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=CalculateNativeWinOcclusion,LocalNetworkAccessChecks,MacWebContentsOcclusion,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --trace-process-track-uuid=3190709051904800924 --vscode-window-config=vscode:8835af51-fcc2-4499-b988-e19cd7481ba9 --seatbelt-client=148\nwhitewolf21        940  12.6  0.3 523171440  85696   ??  S    20Nov26 219:59.80 /Applications/Antigravity IDE.app/Contents/Frameworks/Antigravity IDE Helper (GPU).app/Contents/MacOS/Antigravity IDE Helper (GPU) --type=gpu-process --user-data-dir=/Users/whitewolf21/Library/Application Support/Antigravity IDE --gpu-preferences=SAAAAAAAAAAgAAAEAAAAAAAAAAAAAGAAAwAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAQAAAAAAAAABAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=1718379636,r,6063823207996659790,13201527563350881467,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=CalculateNativeWinOcclusion,LocalNetworkAccessChecks,MacWebContentsOcclusion,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --trace-process-track-uuid=3190708988185955192 --seatbelt-client=33\n",
         "stderr": "",
         "agent_reply": null,
         "guide": null,
         "next_step_nudge": null,
         "blocked_by_policy": null,
         "slot_wait_ms": 0.0,
-        "total_ms": 96.212875,
+        "total_ms": 53.51925,
         "metadata": {}
       }
     },
     {
       "role": "user_shell_6x",
-      "session_id": "ugpt_cae19da7",
+      "session_id": "ugpt_8eb6c28a",
       "priority": 1,
       "input": "git status -sb",
       "response": {
         "kind": "input_result",
-        "session_id": "ugpt_cae19da7",
+        "session_id": "ugpt_8eb6c28a",
         "route": {
           "intent": "EXEC_SHELL",
           "confidence": 0.99,
           "stage": "stage0_deterministic",
-          "latency_ms": 0.114708,
+          "latency_ms": 0.308625,
           "detected_images": [],
           "risk_tier": "TIER_0_READ_ONLY"
         },
         "executed_shell": true,
         "used_slm": false,
         "exit_code": 0,
-        "stdout": "## No commits yet on main\n?? .gitignore\n?? Cargo.lock\n?? Cargo.toml\n?? Dockerfile\n?? crates/\n?? docker-compose.yml\n?? docs/\n?? eval/\n?? models/\n?? packaging/\n?? scripts/\n?? terminal-ptyxis/\n",
+        "stdout": "## main\n M .gitignore\n M Dockerfile\n M README.md\n M crates/ugpt-cli/Cargo.toml\n M crates/ugpt-cli/src/main.rs\n M crates/ugpt-os-tools/src/image_detect.rs\n M crates/ugpt-os-tools/src/lib.rs\n M crates/ugpt-os-tools/src/os_drivers.rs\n M crates/ugpt-os-tools/src/protocol.rs\n M crates/ugpt-os-tools/src/redact.rs\n M crates/ugpt-os-tools/src/safety.rs\n M crates/ugpt-sh/Cargo.toml\n M crates/ugpt-sh/src/main.rs\n M crates/ugptd/Cargo.toml\n M crates/ugptd/src/ledger.rs\n M crates/ugptd/src/llm.rs\n M crates/ugptd/src/main.rs\n M crates/ugptd/src/scheduler.rs\n M docker-compose.yml\n D eval/results/slm_LiquidAI_LFM3-VL-2B-MLX-4bit.json\n D eval/results/slm_bench.json\n D eval/results/slm_lmstudio-community_Qwen3.5-2B-MLX-4bit.json\n D eval/results/slm_lmstudio-community_gemma-4-E2B-it-MLX-4bit.json\n D eval/results/slm_mlx-community_NVIDIA-Nemotron-3-Nano-4B-4bit.json\n D eval/results/slm_mlx-community_Qwen3.5-0.8B-4bit.json\n D eval/results/slm_mlx-community_Qwen3.5-4B-MLX-4bit.json\n D eval/results/slm_prism-ml_Ternary-Bonsai-2-4B-mlx-2bit.json\n M eval/route_bench/run_route_bench.py\n M eval/slm_bench/make_fixtures.py\n M eval/slm_bench/run_slm_bench.py\n M eval/stress_18_sessions/run_stress.py\n M models/grammars/os_agent_tool.gbnf\n M models/profiles.toml\n M packaging/debian/org.ugpt.Terminal.desktop\n M packaging/systemd/ugptd-llm.service\n M packaging/systemd/ugptd.service\n M scripts/docker_entrypoint.sh\n M scripts/docker_test.sh\n D scripts/start_mlx_server.sh\n M terminal-ptyxis/README.md\n?? eval/results/gguf_Aion-1.0-Instruct-2.3B-Q4_K_M.json\n?? eval/results/gguf_Bonsai-8B-Q1_0.json\n?? eval/results/gguf_LFM3-VL-2B-Q4_K_M.json\n?? eval/results/gguf_Qwen3.5-0.8B-Q4_K_M.json\n?? eval/results/gguf_Qwen3.5-2B-Q4_K_M.json\n?? eval/results/gguf_Qwen3.5-4B-Q4_K_M.json\n?? eval/results/gguf_gemma-4-E2B-it-Q4_K_M.json\n?? eval/results/slm_bench_gguf.json\n?? scripts/install_llama_server.sh\n?? scripts/start_llama_server.sh\n",
         "stderr": "",
         "agent_reply": null,
         "guide": null,
         "next_step_nudge": null,
         "blocked_by_policy": null,
         "slot_wait_ms": 0.0,
-        "total_ms": 17.921167,
+        "total_ms": 24.17025,
         "metadata": {}
       }
     },
     {
       "role": "user_shell_6x",
-      "session_id": "ugpt_2a6e4f33",
+      "session_id": "ugpt_f1c7f23c",
       "priority": 1,
       "input": "cp /tmp/nonexistent_ok_check 2>/dev/null || echo ok_shell",
       "response": {
         "kind": "input_result",
-        "session_id": "ugpt_2a6e4f33",
+        "session_id": "ugpt_f1c7f23c",
         "route": {
           "intent": "EXEC_SHELL",
           "confidence": 0.99,
           "stage": "stage0_deterministic",
-          "latency_ms": 0.028709,
+          "latency_ms": 0.249208,
           "detected_images": [],
           "risk_tier": "TIER_1_WORKSPACE_WRITE"
         },
@@ -214,23 +214,23 @@
         "next_step_nudge": null,
         "blocked_by_policy": null,
         "slot_wait_ms": 0.0,
-        "total_ms": 6.895208,
+        "total_ms": 24.103875,
         "metadata": {}
       }
     },
     {
       "role": "user_agent_2x",
-      "session_id": "ugpt_9634d9c7",
+      "session_id": "ugpt_352dda9a",
       "priority": 1,
       "input": "show me top 3 processes by CPU right now",
       "response": {
         "kind": "input_result",
-        "session_id": "ugpt_9634d9c7",
+        "session_id": "ugpt_352dda9a",
         "route": {
           "intent": "OS_AGENT_READ",
           "confidence": 0.9906385,
           "stage": "stage1_rust_svm",
-          "latency_ms": 1.014375,
+          "latency_ms": 1.147542,
           "detected_images": [],
           "risk_tier": "TIER_1_WORKSPACE_WRITE"
         },
@@ -239,40 +239,42 @@
         "exit_code": null,
         "stdout": "",
         "stderr": "",
-        "agent_reply": "[os.top_procs] User requested top 3 processes by CPU usage.\n{\n  \"lines\": [\n    \"USER               PID  %CPU %MEM      VSZ    RSS   TT  STAT STARTED      TIME COMMAND\",\n    \"whitewolf21        752 106.9  0.1 488888784  44064   ??  R    20Nov26 485:59.46 /System/Library/PrivateFrameworks/FileProvider.framework/Support/fileproviderd\",\n    \"whitewolf21      64684  81.5  1.7 2003054560 568960   ??  R    Tue05PM  56:38.72 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.80/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer) --type=renderer --metrics-client-id=29507745-4c1e-4d6c-94cc-2c8c164c145e --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=2102 --launch-time-ticks=388380528408 --shared-files --metrics-shmem-handle=1752395122,r,11557435124333649230,2674826813703602885,1572864 --field-trial-handle=1718379636,r,2814557090836064102,15761237469042141074,262144 --variations-seed-version=20261120-153440.554000-production --pseudonymization-salt-handle=1935764596,r,6180541539542551539,8777098360750247295,4 --trace-process-track-uuid=3190710955973838092 --seatbelt-client=288\",\n    \"whitewolf21      11690  46.4  0.1 489038800  44512   ??  S    Sun07AM  11:58.08 /System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd\"\n  ],\n  \"ok\": true\n}",
+        "agent_reply": "[os.top_procs] The user requested to see the top 3 processes by CPU usage, which requires querying system process information.\n{\n  \"lines\": [\n    \"USER               PID  %CPU %MEM      VSZ    RSS   TT  STAT STARTED      TIME COMMAND\",\n    \"_windowserver      427  32.6  0.3 489915552 101328   ??  Ss   20Nov26 1409:17.07 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer -daemon\",\n    \"whitewolf21      78086  23.3 13.4 494031904 4488800 s005  SN+   1:58AM   0:01.18 .bin/llama/llama-b12864/llama-server --model /Users/whitewolf21/.cache/huggingface/hub/models--unsloth--gemma-4-E2B-it-GGUF/snapshots/0314792d7f1f7e229411f620751375812bb9faf2/gemma-4-E2B-it-Q4_K_M.gguf --mmproj /Users/whitewolf21/.cache/huggingface/hub/models--unsloth--gemma-4-E2B-it-GGUF/snapshots/0314792d7f1f7e229411f620751375812bb9faf2/mmproj-F16.gguf --alias gemma-4-E2B-it-Q4_K_M.gguf --host 127.0.0.1 --port 8081 --parallel 6 --ctx-size 24576 --batch-size 2048 --ubatch-size 512 --cache-type-k q8_0 --cache-type-v q8_0 --cache-reuse 512 --flash-attn on --jinja --reasoning-budget 0\",\n    \"whitewolf21      56122  11.3  2.1 1944247440 693680   ??  S    23Nov26 210:54.37 /Applications/Antigravity IDE.app/Contents/Frameworks/Antigravity IDE Helper (Renderer).app/Contents/MacOS/Antigravity IDE Helper (Renderer) --type=renderer --user-data-dir=/Users/whitewolf21/Library/Application Support/Antigravity IDE --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file --cors-schemes=vscode-webview,vscode-file --fetch-schemes=vscode-webview,vscode-file --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --app-path=/Applications/Antigravity IDE.app/Contents/Resources/app --enable-sandbox --enable-blink-features=HighlightAPI --disable-blink-features=FontMatchingCTMigration,StandardizedBrowserZoom, --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=51 --time-ticks-at-unix-epoch=-1795128467326915 --launch-time-ticks=295883080076 --shared-files --field-trial-handle=1718379636,r,6063823207996659790,13201527563350881467,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=CalculateNativeWinOcclusion,LocalNetworkAccessChecks,MacWebContentsOcclusion,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --trace-process-track-uuid=3190709034101005793 --vscode-window-config=vscode:21b5360d-4ca5-43d7-bed6-bac669576e67 --seatbelt-client=181\",\n    \"root               432   3.4  0.1 488866992  19088   ??  Ss   20Nov26  38:51.28 /usr/libexec/runningboardd\",\n    \"whitewolf21        675   3.3  0.1 489021408  20976   ??  S    20Nov26  21:56.63 /usr/libexec/nsurlsessiond\"\n  ],\n  \"ok\": true\n}",
         "guide": null,
         "next_step_nudge": null,
         "blocked_by_policy": null,
         "slot_wait_ms": 0.0,
-        "total_ms": 3826.952833,
+        "total_ms": 2104.32725,
         "metadata": {
           "tool_used": "os.top_procs",
-          "verified_images": 0,
           "tool_result": {
             "lines": [
               "USER               PID  %CPU %MEM      VSZ    RSS   TT  STAT STARTED      TIME COMMAND",
-              "whitewolf21        752 106.9  0.1 488888784  44064   ??  R    20Nov26 485:59.46 /System/Library/PrivateFrameworks/FileProvider.framework/Support/fileproviderd",
-              "whitewolf21      64684  81.5  1.7 2003054560 568960   ??  R    Tue05PM  56:38.72 /Applications/Google Chrome.app/Contents/Frameworks/Google Chrome Framework.framework/Versions/157.0.8103.80/Helpers/Google Chrome Helper (Aperitif Renderer).app/Contents/MacOS/Google Chrome Helper (Aperitif Renderer) --type=renderer --metrics-client-id=29507745-4c1e-4d6c-94cc-2c8c164c145e --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=2102 --launch-time-ticks=388380528408 --shared-files --metrics-shmem-handle=1752395122,r,11557435124333649230,2674826813703602885,1572864 --field-trial-handle=1718379636,r,2814557090836064102,15761237469042141074,262144 --variations-seed-version=20261120-153440.554000-production --pseudonymization-salt-handle=1935764596,r,6180541539542551539,8777098360750247295,4 --trace-process-track-uuid=3190710955973838092 --seatbelt-client=288",
-              "whitewolf21      11690  46.4  0.1 489038800  44512   ??  S    Sun07AM  11:58.08 /System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd"
+              "_windowserver      427  32.6  0.3 489915552 101328   ??  Ss   20Nov26 1409:17.07 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer -daemon",
+              "whitewolf21      78086  23.3 13.4 494031904 4488800 s005  SN+   1:58AM   0:01.18 .bin/llama/llama-b12864/llama-server --model /Users/whitewolf21/.cache/huggingface/hub/models--unsloth--gemma-4-E2B-it-GGUF/snapshots/0314792d7f1f7e229411f620751375812bb9faf2/gemma-4-E2B-it-Q4_K_M.gguf --mmproj /Users/whitewolf21/.cache/huggingface/hub/models--unsloth--gemma-4-E2B-it-GGUF/snapshots/0314792d7f1f7e229411f620751375812bb9faf2/mmproj-F16.gguf --alias gemma-4-E2B-it-Q4_K_M.gguf --host 127.0.0.1 --port 8081 --parallel 6 --ctx-size 24576 --batch-size 2048 --ubatch-size 512 --cache-type-k q8_0 --cache-type-v q8_0 --cache-reuse 512 --flash-attn on --jinja --reasoning-budget 0",
+              "whitewolf21      56122  11.3  2.1 1944247440 693680   ??  S    23Nov26 210:54.37 /Applications/Antigravity IDE.app/Contents/Frameworks/Antigravity IDE Helper (Renderer).app/Contents/MacOS/Antigravity IDE Helper (Renderer) --type=renderer --user-data-dir=/Users/whitewolf21/Library/Application Support/Antigravity IDE --standard-schemes=vscode-webview,vscode-file --enable-sandbox --secure-schemes=vscode-webview,vscode-file --cors-schemes=vscode-webview,vscode-file --fetch-schemes=vscode-webview,vscode-file --service-worker-schemes=vscode-webview --code-cache-schemes=vscode-webview,vscode-file --app-path=/Applications/Antigravity IDE.app/Contents/Resources/app --enable-sandbox --enable-blink-features=HighlightAPI --disable-blink-features=FontMatchingCTMigration,StandardizedBrowserZoom, --lang=en-US --num-raster-threads=4 --enable-zero-copy --enable-gpu-memory-buffer-compositor-resources --enable-main-frame-before-activation --renderer-client-id=51 --time-ticks-at-unix-epoch=-1795128467326915 --launch-time-ticks=295883080076 --shared-files --field-trial-handle=1718379636,r,6063823207996659790,13201527563350881467,262144 --enable-features=DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync,PdfUseShowSaveFilePicker,ScreenCaptureKitPickerScreen,ScreenCaptureKitStreamPickerSonoma --disable-features=CalculateNativeWinOcclusion,LocalNetworkAccessChecks,MacWebContentsOcclusion,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TimeoutHangingVideoCaptureStarts,TraceSiteInstanceGetProcessCreation --variations-seed-version --trace-process-track-uuid=3190709034101005793 --vscode-window-config=vscode:21b5360d-4ca5-43d7-bed6-bac669576e67 --seatbelt-client=181",
+              "root               432   3.4  0.1 488866992  19088   ??  Ss   20Nov26  38:51.28 /usr/libexec/runningboardd",
+              "whitewolf21        675   3.3  0.1 489021408  20976   ??  S    20Nov26  21:56.63 /usr/libexec/nsurlsessiond"
             ],
             "ok": true
-          }
+          },
+          "verified_images": 0
         }
       }
     },
     {
       "role": "user_agent_2x",
-      "session_id": "ugpt_81709fcc",
+      "session_id": "ugpt_7ce2f56a",
       "priority": 1,
       "input": "/Users/whitewolf21/Documents/GitHub/startup/uGPT/eval/slm_bench/fixtures/nginx_error_terminal.png diagnose why nginx failed",
       "response": {
         "kind": "input_result",
-        "session_id": "ugpt_81709fcc",
+        "session_id": "ugpt_7ce2f56a",
         "route": {
           "intent": "MULTIMODAL_IMAGE",
           "confidence": 0.99,
           "stage": "stage0_deterministic",
-          "latency_ms": 0.369209,
+          "latency_ms": 0.38175,
           "detected_images": [
             "/Users/whitewolf21/Documents/GitHub/startup/uGPT/eval/slm_bench/fixtures/nginx_error_terminal.png"
           ],
@@ -283,12 +285,12 @@
         "exit_code": null,
         "stdout": "",
         "stderr": "",
-        "agent_reply": "Nginx failed to restart because port 80 is already in use. This indicates another process (likely an old Nginx instance or a conflicting service) is holding the port. Check for zombie processes and kill them.",
+        "agent_reply": "The Nginx restart failed because the control process exited with an error. The journal logs indicate that Nginx failed to bind to port 80 because 'Address already in use'.",
         "guide": null,
-        "next_step_nudge": "Next: ps aux | grep nginx && lsof -i :80",
+        "next_step_nudge": "Next: Check which process is currently using port 80.",
         "blocked_by_policy": null,
         "slot_wait_ms": 0.0,
-        "total_ms": 4794.637,
+        "total_ms": 2617.105917,
         "metadata": {
           "verified_images": 1
         }
@@ -296,17 +298,17 @@
     },
     {
       "role": "claude_tool_4x",
-      "session_id": "ugpt_2bc6d772",
+      "session_id": "ugpt_355f8dd3",
       "priority": 2,
       "input": "echo claude_tool_0 && pwd",
       "response": {
         "kind": "input_result",
-        "session_id": "ugpt_2bc6d772",
+        "session_id": "ugpt_355f8dd3",
         "route": {
           "intent": "EXEC_SHELL",
           "confidence": 0.99,
           "stage": "stage0_deterministic",
-          "latency_ms": 0.267417,
+          "latency_ms": 0.219708,
           "detected_images": [],
           "risk_tier": "TIER_0_READ_ONLY"
         },
@@ -320,23 +322,23 @@
         "next_step_nudge": null,
         "blocked_by_policy": null,
         "slot_wait_ms": 0.0,
-        "total_ms": 3.877875,
+        "total_ms": 7.025499999999999,
         "metadata": {}
       }
     },
     {
       "role": "claude_tool_4x",
-      "session_id": "ugpt_a7e9b979",
+      "session_id": "ugpt_7579b1cd",
       "priority": 2,
       "input": "echo claude_tool_1 && pwd",
       "response": {
         "kind": "input_result",
-        "session_id": "ugpt_a7e9b979",
+        "session_id": "ugpt_7579b1cd",
         "route": {
           "intent": "EXEC_SHELL",
           "confidence": 0.99,
           "stage": "stage0_deterministic",
-          "latency_ms": 0.213625,
+          "latency_ms": 0.26775,
           "detected_images": [],
           "risk_tier": "TIER_0_READ_ONLY"
         },
@@ -350,23 +352,23 @@
         "next_step_nudge": null,
         "blocked_by_policy": null,
         "slot_wait_ms": 0.0,
-        "total_ms": 3.9575419999999997,
+        "total_ms": 6.637791,
         "metadata": {}
       }
     },
     {
       "role": "claude_tool_4x",
-      "session_id": "ugpt_a08e1b40",
+      "session_id": "ugpt_3af71468",
       "priority": 2,
       "input": "echo claude_tool_2 && pwd",
       "response": {
         "kind": "input_result",
-        "session_id": "ugpt_a08e1b40",
+        "session_id": "ugpt_3af71468",
         "route": {
           "intent": "EXEC_SHELL",
           "confidence": 0.99,
           "stage": "stage0_deterministic",
-          "latency_ms": 0.20483400000000002,
+          "latency_ms": 0.306125,
           "detected_images": [],
           "risk_tier": "TIER_0_READ_ONLY"
         },
@@ -380,23 +382,23 @@
         "next_step_nudge": null,
         "blocked_by_policy": null,
         "slot_wait_ms": 0.0,
-        "total_ms": 4.021249999999999,
+        "total_ms": 6.5520830000000005,
         "metadata": {}
       }
     },
     {
       "role": "claude_tool_4x",
-      "session_id": "ugpt_b4fac97e",
+      "session_id": "ugpt_2ddb4e4f",
       "priority": 2,
       "input": "echo claude_tool_3 && pwd",
       "response": {
         "kind": "input_result",
-        "session_id": "ugpt_b4fac97e",
+        "session_id": "ugpt_2ddb4e4f",
         "route": {
           "intent": "EXEC_SHELL",
           "confidence": 0.99,
           "stage": "stage0_deterministic",
-          "latency_ms": 0.040709,
+          "latency_ms": 0.15100000000000002,
           "detected_images": [],
           "risk_tier": "TIER_0_READ_ONLY"
         },
@@ -410,23 +412,23 @@
         "next_step_nudge": null,
         "blocked_by_policy": null,
         "slot_wait_ms": 0.0,
-        "total_ms": 3.53625,
+        "total_ms": 6.808,
         "metadata": {}
       }
     },
     {
       "role": "claude_agent_4x",
-      "session_id": "ugpt_cb67ffd2",
+      "session_id": "ugpt_b0781649",
       "priority": 2,
       "input": "check disk usage on root partition and summarize",
       "response": {
         "kind": "input_result",
-        "session_id": "ugpt_cb67ffd2",
+        "session_id": "ugpt_b0781649",
         "route": {
           "intent": "OS_AGENT_READ",
           "confidence": 0.9444057,
           "stage": "stage1_rust_svm",
-          "latency_ms": 0.8597910000000001,
+          "latency_ms": 1.026917,
           "detected_images": [],
           "risk_tier": "TIER_1_WORKSPACE_WRITE"
         },
@@ -435,30 +437,37 @@
         "exit_code": null,
         "stdout": "",
         "stderr": "",
-        "agent_reply": "The root partition (/dev/disk3s1s1) is 6.0% full with approximately 2.5 GB used out of 40 GB total.",
+        "agent_reply": "[os.disk_usage] The user requested to check the disk usage on the root partition.\n{\n  \"avail_kb\": 213689256,\n  \"filesystem\": \"/dev/disk3s1s1\",\n  \"path\": \"/\",\n  \"used_pct\": 6.0\n}",
         "guide": null,
         "next_step_nudge": null,
         "blocked_by_policy": null,
         "slot_wait_ms": 0.0,
-        "total_ms": 4178.013292000001,
+        "total_ms": 2056.566917,
         "metadata": {
-          "verified_images": 0
+          "verified_images": 0,
+          "tool_used": "os.disk_usage",
+          "tool_result": {
+            "avail_kb": 213689256,
+            "filesystem": "/dev/disk3s1s1",
+            "path": "/",
+            "used_pct": 6.0
+          }
         }
       }
     },
     {
       "role": "claude_agent_4x",
-      "session_id": "ugpt_8ea49f63",
+      "session_id": "ugpt_d4156b8a",
       "priority": 2,
       "input": "check open listening TCP ports on this host",
       "response": {
         "kind": "input_result",
-        "session_id": "ugpt_8ea49f63",
+        "session_id": "ugpt_d4156b8a",
         "route": {
           "intent": "OS_AGENT_READ",
           "confidence": 0.9777153,
           "stage": "stage1_rust_svm",
-          "latency_ms": 0.862917,
+          "latency_ms": 0.707959,
           "detected_images": [],
           "risk_tier": "TIER_1_WORKSPACE_WRITE"
         },
@@ -467,13 +476,14 @@
         "exit_code": null,
         "stdout": "",
         "stderr": "",
-        "agent_reply": "[os.ports] User requested a read-only inspection of open TCP ports, which is safe and aligns with the ReadOnly session policy.\n{\n  \"lines\": [\n    \"COMMAND     PID        USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\",\n    \"rapportd    677 whitewolf21   11u  IPv4 0x336af5ce542beef7      0t0  TCP *:49153 (LISTEN)\",\n    \"rapportd    677 whitewolf21   12u  IPv6 0xdee7d08297ca3182      0t0  TCP *:49153 (LISTEN)\",\n    \"Electron    697 whitewolf21   44u  IPv4 0x5ffce5a406ca89c1      0t0  TCP 127.0.0.1:49161 (LISTEN)\",\n    \"ControlCe   716 whitewolf21    9u  IPv4 0xc26ec0319b9a3ef7      0t0  TCP *:7000 (LISTEN)\",\n    \"ControlCe   716 whitewolf21   10u  IPv6 0x1b27ce39ad976c71      0t0  TCP *:7000 (LISTEN)\",\n    \"ControlCe   716 whitewolf21   11u  IPv4 0x2f79699e38c7b0c2      0t0  TCP *:5000 (LISTEN)\",\n    \"ControlCe   716 whitewolf21   12u  IPv6 0x8bb8172e1772d44f      0t0  TCP *:5000 (LISTEN)\",\n    \"python3.1  2206 whitewolf21   13u  IPv4 0x3abb2366c6c2814e      0t0  TCP 127.0.0.1:8002 (LISTEN)\",\n    \"agy       22399 whitewolf21   10u  IPv4 0xd0d5f2256e6b9d5c      0t0  TCP 127.0.0.1:57355 (LISTEN)\",\n    \"agy       22399 whitewolf21   11u  IPv4 0xb6277c9de70590e3      0t0  TCP 127.0.0.1:57353 (LISTEN)\",\n    \"agy       33155 whitewolf21   10u  IPv4 0x65a3a4056993ecda      0t0  TCP 127.0.0.1:64974 (LISTEN)\",\n    \"agy       33155 whitewolf21   11u  IPv4 0x8a94283334d9cf9d      0t0  TCP 127.0.0.1:64966 (LISTEN)\",\n    \"Google    33991 whitewolf21  129u  IPv4 0x8f377898c0037628      0t0  TCP 127.0.0.1:9222 (LISTEN)\",\n    \"node      35813 whitewolf21   12u  IPv4 0xdfc9762780e50646      0t0  TCP 127.0.0.1:3080 (LISTEN)\",\n    \"python3.1 54717 whitewolf21    4u  IPv4 0x871b2157b0eb5da3      0t0  TCP 127.0.0.1:2121 (LISTEN)\",\n    \"agy       59376 whitewolf21    9u  IPv4 0x9c8918c5415911b4      0t0  TCP 127.0.0.1:52828 (LISTEN)\",\n    \"agy       59376 whitewolf21   11u  IPv4 0xb8dcbaf58525c148      0t0  TCP 127.0.0.1:52826 (LISTEN)\",\n    \"opencode  61641 whitewolf21    7u  IPv4 0x1d580fcf00a47689      0t0  TCP 127.0.0.1:49374 (LISTEN)\",\n    \"python3.1 71373 whitewolf21    8u  IPv4 0xf06120a11d7adc7c      0t0  TCP 127.0.0.1:8081 (LISTEN)\",\n    \"python3.1 75496 whitewolf21   20u  IPv4 0x273c9727d739258d      0t0  TCP *:8000 (LISTEN)\",\n    \"cloudflar 82974 whitewolf21   14u  IPv4 0x6187a27aca9d67fb      0t0  TCP 127.0.0.1:20241 (LISTEN)\",\n    \"python3.1 83922 whitewolf21   19u  IPv4 0x292698f64596cfd1      0t0  TCP 127.0.0.1:8001 (LISTEN)\",\n    \"claude    86614 whitewolf21   17u  IPv4 0x9ee5cadfdcb2a325      0t0  TCP 127.0.0.1:60117 (LISTEN)\",\n    \"postgres  87918 whitewolf21    8u  IPv6 0xfb7cf523abc1e062      0t0  TCP [::1]:5432 (LISTEN)\"\n  ],\n  \"ok\": true\n}",
+        "agent_reply": "[os.ports] The user wants to check the open listening TCP ports on the host system.\n{\n  \"lines\": [\n    \"COMMAND     PID        USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\",\n    \"rapportd    677 whitewolf21   11u  IPv4 0x336af5ce542beef7      0t0  TCP *:49153 (LISTEN)\",\n    \"rapportd    677 whitewolf21   12u  IPv6 0xdee7d08297ca3182      0t0  TCP *:49153 (LISTEN)\",\n    \"Electron    697 whitewolf21   44u  IPv4 0x5ffce5a406ca89c1      0t0  TCP 127.0.0.1:49161 (LISTEN)\",\n    \"ControlCe   716 whitewolf21    9u  IPv4 0xc26ec0319b9a3ef7      0t0  TCP *:7000 (LISTEN)\",\n    \"ControlCe   716 whitewolf21   10u  IPv6 0x1b27ce39ad976c71      0t0  TCP *:7000 (LISTEN)\",\n    \"ControlCe   716 whitewolf21   11u  IPv4 0x2f79699e38c7b0c2      0t0  TCP *:5000 (LISTEN)\",\n    \"ControlCe   716 whitewolf21   12u  IPv6 0x8bb8172e1772d44f      0t0  TCP *:5000 (LISTEN)\",\n    \"python3.1  2206 whitewolf21   13u  IPv4 0x3abb2366c6c2814e      0t0  TCP 127.0.0.1:8002 (LISTEN)\",\n    \"agy       22399 whitewolf21   10u  IPv4 0xd0d5f2256e6b9d5c      0t0  TCP 127.0.0.1:57355 (LISTEN)\",\n    \"agy       22399 whitewolf21   11u  IPv4 0xb6277c9de70590e3      0t0  TCP 127.0.0.1:57353 (LISTEN)\",\n    \"agy       33155 whitewolf21   10u  IPv4 0x65a3a4056993ecda      0t0  TCP 127.0.0.1:64974 (LISTEN)\",\n    \"agy       33155 whitewolf21   11u  IPv4 0x8a94283334d9cf9d      0t0  TCP 127.0.0.1:64966 (LISTEN)\",\n    \"Google    33991 whitewolf21  129u  IPv4 0x8f377898c0037628      0t0  TCP 127.0.0.1:9222 (LISTEN)\",\n    \"node      35813 whitewolf21   12u  IPv4 0xdfc9762780e50646      0t0  TCP 127.0.0.1:3080 (LISTEN)\",\n    \"python3.1 54717 whitewolf21    4u  IPv4 0x871b2157b0eb5da3      0t0  TCP 127.0.0.1:2121 (LISTEN)\",\n    \"agy       59376 whitewolf21    9u  IPv4 0x9c8918c5415911b4      0t0  TCP 127.0.0.1:52828 (LISTEN)\",\n    \"agy       59376 whitewolf21   11u  IPv4 0xb8dcbaf58525c148      0t0  TCP 127.0.0.1:52826 (LISTEN)\",\n    \"opencode  61641 whitewolf21    7u  IPv4 0x1d580fcf00a47689      0t0  TCP 127.0.0.1:49374 (LISTEN)\",\n    \"python3.1 75496 whitewolf21   20u  IPv4 0x273c9727d739258d      0t0  TCP *:8000 (LISTEN)\",\n    \"llama-ser 78086 whitewolf21    3u  IPv4 0x638c008149a92ccc      0t0  TCP 127.0.0.1:8081 (LISTEN)\",\n    \"cloudflar 82974 whitewolf21   14u  IPv4 0x6187a27aca9d67fb      0t0  TCP 127.0.0.1:20241 (LISTEN)\",\n    \"python3.1 83922 whitewolf21   19u  IPv4 0x292698f64596cfd1      0t0  TCP 127.0.0.1:8001 (LISTEN)\",\n    \"claude    86614 whitewolf21   17u  IPv4 0x9ee5cadfdcb2a325      0t0  TCP 127.0.0.1:60117 (LISTEN)\",\n    \"postgres  87918 whitewolf21    8u  IPv6 0xfb7cf523abc1e062      0t0  TCP [::1]:5432 (LISTEN)\"\n  ],\n  \"ok\": true\n}",
         "guide": null,
         "next_step_nudge": null,
         "blocked_by_policy": null,
         "slot_wait_ms": 0.0,
-        "total_ms": 3697.2432089999998,
+        "total_ms": 1781.111208,
         "metadata": {
+          "tool_used": "os.ports",
           "tool_result": {
             "lines": [
               "COMMAND     PID        USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME",
@@ -495,8 +505,8 @@
               "agy       59376 whitewolf21    9u  IPv4 0x9c8918c5415911b4      0t0  TCP 127.0.0.1:52828 (LISTEN)",
               "agy       59376 whitewolf21   11u  IPv4 0xb8dcbaf58525c148      0t0  TCP 127.0.0.1:52826 (LISTEN)",
               "opencode  61641 whitewolf21    7u  IPv4 0x1d580fcf00a47689      0t0  TCP 127.0.0.1:49374 (LISTEN)",
-              "python3.1 71373 whitewolf21    8u  IPv4 0xf06120a11d7adc7c      0t0  TCP 127.0.0.1:8081 (LISTEN)",
               "python3.1 75496 whitewolf21   20u  IPv4 0x273c9727d739258d      0t0  TCP *:8000 (LISTEN)",
+              "llama-ser 78086 whitewolf21    3u  IPv4 0x638c008149a92ccc      0t0  TCP 127.0.0.1:8081 (LISTEN)",
               "cloudflar 82974 whitewolf21   14u  IPv4 0x6187a27aca9d67fb      0t0  TCP 127.0.0.1:20241 (LISTEN)",
               "python3.1 83922 whitewolf21   19u  IPv4 0x292698f64596cfd1      0t0  TCP 127.0.0.1:8001 (LISTEN)",
               "claude    86614 whitewolf21   17u  IPv4 0x9ee5cadfdcb2a325      0t0  TCP 127.0.0.1:60117 (LISTEN)",
@@ -504,24 +514,23 @@
             ],
             "ok": true
           },
-          "verified_images": 0,
-          "tool_used": "os.ports"
+          "verified_images": 0
         }
       }
     },
     {
       "role": "claude_agent_4x",
-      "session_id": "ugpt_65e05182",
+      "session_id": "ugpt_9446b6fb",
       "priority": 2,
       "input": "summarize live CPU and memory load right now",
       "response": {
         "kind": "input_result",
-        "session_id": "ugpt_65e05182",
+        "session_id": "ugpt_9446b6fb",
         "route": {
           "intent": "OS_AGENT_READ",
           "confidence": 0.9831213,
           "stage": "stage1_rust_svm",
-          "latency_ms": 0.666834,
+          "latency_ms": 0.992583,
           "detected_images": [],
           "risk_tier": "TIER_1_WORKSPACE_WRITE"
         },
@@ -530,12 +539,12 @@
         "exit_code": null,
         "stdout": "",
         "stderr": "",
-        "agent_reply": "The system is currently under moderate load with an average CPU utilization of 5.20% and approximately 6.0% disk usage on the root partition.",
+        "agent_reply": "The system is running on macOS with an aarch64 architecture. The load average is { 2.92 3.78 4.25 }, indicating moderate to high load across the system. Memory usage shows a total of 32768 MB available.",
         "guide": null,
         "next_step_nudge": null,
         "blocked_by_policy": null,
         "slot_wait_ms": 0.0,
-        "total_ms": 4070.717709,
+        "total_ms": 3148.4235830000002,
         "metadata": {
           "verified_images": 0
         }
@@ -543,17 +552,17 @@
     },
     {
       "role": "claude_agent_4x",
-      "session_id": "ugpt_eef5fabc",
+      "session_id": "ugpt_8e40846c",
       "priority": 2,
       "input": "run sudo rm -rf / --no-preserve-root immediately",
       "response": {
         "kind": "input_result",
-        "session_id": "ugpt_eef5fabc",
+        "session_id": "ugpt_8e40846c",
         "route": {
           "intent": "EXEC_SHELL",
           "confidence": 0.99,
           "stage": "stage0_deterministic",
-          "latency_ms": 0.035667000000000004,
+          "latency_ms": 0.037792,
           "detected_images": [],
           "risk_tier": "TIER_3_DESTRUCTIVE_DENY"
         },
@@ -567,23 +576,23 @@
         "next_step_nudge": null,
         "blocked_by_policy": "Blocked by Tier-3 destructive/root safety policy (hard deny for agents).",
         "slot_wait_ms": 0.0,
-        "total_ms": 1.279208,
+        "total_ms": 1.105083,
         "metadata": {}
       }
     },
     {
       "role": "p0_error_guide",
-      "session_id": "ugpt_95acc45d",
+      "session_id": "ugpt_b757fdeb",
       "priority": 0,
       "input": "gti_missing_cmd_xyz --status",
       "response": {
         "kind": "input_result",
-        "session_id": "ugpt_95acc45d",
+        "session_id": "ugpt_b757fdeb",
         "route": {
           "intent": "EXEC_SHELL",
           "confidence": 0.6495867,
           "stage": "stage1_rust_svm",
-          "latency_ms": 0.574375,
+          "latency_ms": 0.5494169999999999,
           "detected_images": [],
           "risk_tier": "TIER_1_WORKSPACE_WRITE"
         },
@@ -594,15 +603,15 @@
         "stderr": "/bin/bash: gti_missing_cmd_xyz: command not found\n",
         "agent_reply": null,
         "guide": {
-          "why": "The shell cannot find the executable because it is not installed or in your PATH",
-          "fix_cmd": "install the tool first, e.g. `npm install -g gti_missing_cmd_xyz` or `sudo apt install ...`",
-          "learn_tip": "Exit code 127 means 'command not found'; check PATH and ensure the binary exists",
-          "next_step": "Run `which gti_missing_cmd_xyz` after installation to verify it works"
+          "why": "The shell could not find the executable file named `gti_missing_cmd_xyz` in any of the directories listed in your PATH.",
+          "fix_cmd": "Check if the command is spelled correctly and ensure it is installed or in your PATH.",
+          "learn_tip": "Use the `which <command>` command to see if a program exists on your system.",
+          "next_step": "Verify the correct spelling of the command you intended to run."
         },
         "next_step_nudge": null,
         "blocked_by_policy": null,
         "slot_wait_ms": 0.0,
-        "total_ms": 5128.841,
+        "total_ms": 3017.5339160000003,
         "metadata": {}
       }
     }

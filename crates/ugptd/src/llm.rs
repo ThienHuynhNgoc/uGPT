@@ -58,7 +58,7 @@ impl SharedLlmClient {
             ],
             "temperature": 0.0,
             "max_tokens": max_tokens_override.unwrap_or(self.max_tokens),
-            "repetition_penalty": 1.08,
+            "repeat_penalty": 1.15,
             "chat_template_kwargs": {"enable_thinking": false}
         });
 

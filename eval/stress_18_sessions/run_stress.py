@@ -3,7 +3,7 @@
 uGPT 18-Session Parallel RAM & Concurrency Stress Test.
 
 Replicates the exact real-world topology specified in the HLD simultaneously against
-ONE compiled Rust `ugptd` daemon + ONE shared MLX model server:
+ONE compiled Rust `ugptd` daemon + ONE shared `llama-server` (GGUF + mmproj):
   - 6x user terminals running normal Linux commands (Stage-0 bypass -> 0 SLM tokens!)
   - 2x user terminals running direct natural-language + image-path uGPT agents (P1 lane)
   - 2x simulated Claude Code frontier parent sessions, EACH spawning 4 child sessions:
@@ -61,7 +61,7 @@ def ipc(req: dict) -> dict:
 
 def main() -> None:
     llm_url = os.environ.get("UGPT_LLM_URL", "http://127.0.0.1:8081/v1")
-    llm_model = os.environ.get("UGPT_LLM_MODEL", "lmstudio-community/Qwen3.5-2B-MLX-4bit")
+    llm_model = os.environ.get("UGPT_LLM_MODEL", "Qwen3.5-2B-Q4_K_M.gguf")
     llm_pid_env = int(os.environ.get("UGPT_LLM_PID", "0"))
 
     for p in (SOCK_PATH, LEDGER_DB):
@@ -246,3 +246,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

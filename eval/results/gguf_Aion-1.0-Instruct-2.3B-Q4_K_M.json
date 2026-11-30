@@ -1,0 +1,6 @@
+{
+  "model_id": "Xylolabs/Aion-1.0-Instruct-2.3B-GGUF/Aion-1.0-Instruct-2.3B-Q4_K_M.gguf",
+  "name": "Aion-1.0-Instruct-2.3B-Q4_K_M",
+  "family": "Microsoft-Aion",
+  "status": "SERVER_START_ERR (rc=1): nstruct-2.3B-Q4_K_M.gguf'\n0.00.088.679 E srv    load_model: failed to load model, '/Users/whitewolf21/.cache/huggingface/hub/models--Xylolabs--Aion-1.0-Instruct-2.3B-GGUF/snapshots/e3e37d2be1796c8e0541a842daeee3e3cfe5a562/Aion-1.0-Instruct-2.3B-Q4_K_M.gguf'\n0.00.088.683 I srv    operator(): operator(): cleaning up before exit...\n0.00.089.170 E srv  server_run_i: exiting due to model loading error"
+}

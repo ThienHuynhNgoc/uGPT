@@ -254,3 +254,4 @@ fn read_failed_systemd_units() -> Vec<String> {
         _ => Vec::new(),
     }
 }
+

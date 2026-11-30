@@ -1,6 +1,7 @@
 # Build & virtual environments
 target/
 .venv*/
+.bin/
 __pycache__/
 *.pyc
 .DS_Store
@@ -14,6 +15,7 @@ __pycache__/
 eval/results/*.tmp
 
 # Large model weights (never commit GGUF/safetensors)
+models/gguf/
 *.gguf
 *.safetensors
 *.bin

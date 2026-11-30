@@ -41,7 +41,7 @@ struct Args {
     socket: PathBuf,
     #[arg(long, env = "UGPT_LLM_URL", default_value = "http://127.0.0.1:8081/v1")]
     llm_url: String,
-    #[arg(long, env = "UGPT_LLM_MODEL", default_value = "lmstudio-community/Qwen3.5-2B-MLX-4bit")]
+    #[arg(long, env = "UGPT_LLM_MODEL", default_value = "Qwen3.5-2B-Q4_K_M.gguf")]
     llm_model: String,
     #[arg(long, env = "UGPT_SVM_MODEL", default_value = "models/decision_svm.json")]
     svm_model: PathBuf,
@@ -666,3 +666,4 @@ async fn exec_shell_cmd(cmd: &str, cwd: &str) -> (i32, String, String) {
         Err(_) => (124, String::new(), "Command timed out after 20s".into()),
     }
 }
+

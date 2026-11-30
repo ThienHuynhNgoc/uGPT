@@ -1,3 +1,11 @@
+# Self-contained Ubuntu Docker Compose stack for uGPT (100% GGUF + llama.cpp, ZERO MLX)
+# Usage:
+#   docker compose run --rm ugpt-ubuntu
+#
+# Or switch model profile via env vars:
+#   UGPT_GGUF_REPO=unsloth/Qwen3.5-4B-GGUF UGPT_GGUF_FILE=Qwen3.5-4B-Q4_K_M.gguf docker compose run --rm ugpt-ubuntu
+#   UGPT_GGUF_REPO=LiquidAI/LFM3-VL-2B-GGUF UGPT_GGUF_FILE=LFM3-VL-2B-Q4_K_M.gguf UGPT_MMPROJ_FILE=mmproj-LFM3-VL-2B-Q8_0.gguf docker compose run --rm ugpt-ubuntu
+
 services:
   ugpt-ubuntu:
     build:
@@ -5,40 +13,27 @@ services:
       dockerfile: Dockerfile
       args:
         UBUNTU_TAG: ${UBUNTU_TAG:-24.04}
+        LLAMA_TAG: ${LLAMA_TAG:-b12864}
     image: ugpt:ubuntu
     container_name: ugpt-ubuntu
     stdin_open: true
     tty: true
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     environment:
-      UGPT_LLM_URL: ${UGPT_LLM_URL:-http://host.docker.internal:8081/v1}
-      UGPT_LLM_MODEL: ${UGPT_LLM_MODEL:-lmstudio-community/Qwen3.5-2B-MLX-4bit}
+      UGPT_EMBEDDED_LLM: ${UGPT_EMBEDDED_LLM:-1}
+      UGPT_LLM_URL: ${UGPT_LLM_URL:-http://127.0.0.1:8081/v1}
+      UGPT_GGUF_REPO: ${UGPT_GGUF_REPO:-unsloth/gemma-4-E2B-it-GGUF}
+      UGPT_GGUF_FILE: ${UGPT_GGUF_FILE:-gemma-4-E2B-it-Q4_K_M.gguf}
+      UGPT_MMPROJ_FILE: ${UGPT_MMPROJ_FILE:-mmproj-F16.gguf}
+      UGPT_LLM_MODEL: ${UGPT_LLM_MODEL:-gemma-4-E2B-it-Q4_K_M.gguf}
       UGPT_MAX_SLOTS: ${UGPT_MAX_SLOTS:-6}
+      UGPT_CTX_SIZE: ${UGPT_CTX_SIZE:-24576}
     volumes:
+      - ugpt-models:/var/lib/ugpt/models
       - .:/workspace:rw
-
-  # Optional self-contained CPU/GPU llama-server inside Docker:
-  # Run via: docker compose --profile local-llm up -d llama-server && docker compose run --rm -e UGPT_LLM_URL=http://llama-server:8081/v1 ugpt-ubuntu
-  llama-server:
-    profiles: ["local-llm"]
-    image: ghcr.io/ggml-org/llama.cpp:server
-    container_name: ugpt-llama-server
-    ports:
-      - "8081:8081"
-    volumes:
-      - ./models/gguf:/models:ro
-    command: >
-      --model /models/${UGPT_GGUF_FILE:-Qwen3.5-2B-Q4_K_M.gguf}
-      --host 0.0.0.0
-      --port 8081
-      --parallel 6
-      --ctx-size 24576
-      --cache-type-k q8_0
-      --cache-type-v q8_0
-      --cache-reuse 512
-      --flash-attn on
     deploy:
       resources:
         limits:
-          memory: 3500M
+          memory: 6G
+
+volumes:
+  ugpt-models:

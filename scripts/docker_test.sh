@@ -5,18 +5,19 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_DIR"
 
 if ! command -v docker >/dev/null 2>&1; then
-  echo "Docker CLI is not installed on this host. Install Docker Desktop or OrbStack, then re-run:" >&2
+  echo "Docker CLI is not installed on this host yet. Install Docker Desktop or OrbStack, then run:" >&2
   echo "  docker build -t ugpt:ubuntu ." >&2
-  echo "  docker run -it --rm --add-host=host.docker.internal:host-gateway ugpt:ubuntu" >&2
+  echo "  docker run -it --rm -v ugpt-models:/var/lib/ugpt/models ugpt:ubuntu" >&2
   exit 1
 fi
 
-echo "[1/3] Building ugpt:ubuntu Docker image..."
+echo "[1/3] Building self-contained Ubuntu + llama-server ugpt:ubuntu image..."
 docker build -t ugpt:ubuntu .
 
-echo "[2/3] Running headless smoke verification inside Ubuntu container..."
-docker run --rm --add-host=host.docker.internal:host-gateway ugpt:ubuntu \
+echo "[2/3] Running smoke check inside Ubuntu container (Stage-0 + SVM + Watchdog + MCP)..."
+docker run --rm -e UGPT_EMBEDDED_LLM=0 ugpt:ubuntu \
   bash -lc '
+    llama-server --version &&
     ugpt doctor &&
     ugpt route "ls -la /var/log" &&
     ugpt route "why is cpu high right now?" &&
@@ -25,5 +26,5 @@ docker run --rm --add-host=host.docker.internal:host-gateway ugpt:ubuntu \
     ugpt watch
   '
 
-echo "[3/3] Done! Launch interactive Ubuntu uGPT terminal with:"
-echo "  docker run -it --rm --add-host=host.docker.internal:host-gateway ugpt:ubuntu"
+echo "[3/3] Launch interactive self-contained Ubuntu uGPT terminal with:"
+echo "  docker run -it --rm -v ugpt-models:/var/lib/ugpt/models ugpt:ubuntu"

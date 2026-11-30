@@ -102,7 +102,7 @@ pub fn find_verified_images(input: &str, cwd: &Path) -> Vec<VerifiedImage> {
     out
 }
 
-/// Encode verified image as data URI for OpenAI-compatible vision APIs (`mlx_vlm.server` / `llama-server`).
+/// Encode verified image as data URI for OpenAI-compatible vision APIs (`llama-server --mmproj`).
 pub fn encode_image_data_uri(img: &VerifiedImage) -> anyhow::Result<String> {
     let bytes = fs::read(&img.resolved_path)?;
     let b64 = base64::engine::general_purpose::STANDARD.encode(bytes);
@@ -120,3 +120,4 @@ mod tests {
         assert!(toks[0].contains("Screen Shot.png"));
     }
 }
+

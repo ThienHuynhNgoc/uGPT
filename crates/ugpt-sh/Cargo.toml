@@ -10,3 +10,4 @@ clap.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 ugpt-os-tools = { path = "../ugpt-os-tools" }
+

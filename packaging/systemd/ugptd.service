@@ -7,7 +7,7 @@ Type=simple
 ExecStart=/usr/local/bin/ugptd \
   --socket %t/ugptd.sock \
   --llm-url http://127.0.0.1:8081/v1 \
-  --llm-model lmstudio-community/Qwen3.5-2B-MLX-4bit \
+  --llm-model Qwen3.5-2B-Q4_K_M.gguf \
   --svm-model /usr/share/ugpt/models/decision_svm.json \
   --ledger-db %h/.local/share/ugpt/ledger.db \
   --max-slots 6
