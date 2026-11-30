@@ -7,24 +7,27 @@ cd "$REPO_DIR"
 if ! command -v docker >/dev/null 2>&1; then
   echo "Docker CLI is not installed on this host yet. Install Docker Desktop or OrbStack, then run:" >&2
   echo "  docker build -t ugpt:ubuntu ." >&2
-  echo "  docker run -it --rm -v ugpt-models:/var/lib/ugpt/models ugpt:ubuntu" >&2
+  echo "  docker run -it --rm -v ugpt-core-blobs:/var/lib/ugpt-core ugpt:ubuntu" >&2
   exit 1
 fi
 
-echo "[1/3] Building self-contained Ubuntu + llama-server ugpt:ubuntu image..."
+echo "[1/3] Building hardened self-contained ugpt:ubuntu image..."
 docker build -t ugpt:ubuntu .
 
-echo "[2/3] Running smoke check inside Ubuntu container (Stage-0 + SVM + Watchdog + MCP)..."
+echo "[2/3] Verifying privilege isolation & stealth inside container as user ubuntu..."
 docker run --rm -e UGPT_EMBEDDED_LLM=0 ugpt:ubuntu \
-  bash -lc '
-    llama-server --version &&
-    ugpt doctor &&
-    ugpt route "ls -la /var/log" &&
-    ugpt route "why is cpu high right now?" &&
-    ugpt route "/opt/ugpt/fixtures/nginx_error_terminal.png diagnose this" &&
-    ugpt route "cp ./a.png /tmp/b.png" &&
-    ugpt watch
+  bash -c '
+    set -e
+    echo "Running as: $(id)"
+    test "$(id -un)" = "ubuntu"
+    ! ls /var/lib/ugpt-core 2>/dev/null
+    ! ls /run/ugpt-internal 2>/dev/null
+    ! ls /var/log/ugpt-core 2>/dev/null
+    ! env | grep -iE "gemma|qwen|llama|gguf|unsloth|huggingface"
+    ugpt doctor
+    ugpt status --json | python3 -c "import sys; s=sys.stdin.read().lower(); assert all(k not in s for k in [\"gemma\",\"qwen\",\"llama\",\"gguf\",\"18081\"])"
+    echo "ISOLATION_AND_STEALTH_OK"
   '
 
-echo "[3/3] Launch interactive self-contained Ubuntu uGPT terminal with:"
-echo "  docker run -it --rm -v ugpt-models:/var/lib/ugpt/models ugpt:ubuntu"
+echo "[3/3] Launch interactive hardened Ubuntu uGPT terminal with:"
+echo "  docker run -it --rm -v ugpt-core-blobs:/var/lib/ugpt-core ugpt:ubuntu"

@@ -91,8 +91,9 @@ pub struct DaemonStatus {
     pub total_p0_guides: u64,
     pub total_p1_user_agents: u64,
     pub total_p2_delegated_agents: u64,
-    pub llm_endpoint: String,
-    pub llm_model: String,
+    /// Opaque public engine identifier (never exposes underlying model name, vendor, or internal URL)
+    pub engine_id: String,
+    pub guardrails_enabled: bool,
     pub svm_loaded: bool,
     pub active_alerts: Vec<WatchdogAlert>,
 }

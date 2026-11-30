@@ -228,7 +228,7 @@ fn main() -> Result<()> {
                 println!("{}", serde_json::to_string_pretty(&resp)?);
             } else if let DaemonResponse::Status(st) = resp {
                 println!(
-                    "ugptd pid={} | RSS={:.1} MB | sessions={} | KV slots={}/{} | stage0_bypasses={} | slm_reqs={} (P0={} P1={} P2={}) | svm={} | model={}",
+                    "ugptd pid={} | RSS={:.1} MB | sessions={} | KV slots={}/{} | stage0_bypasses={} | slm_reqs={} (P0={} P1={} P2={}) | svm={} | engine={} | guardrails={}",
                     st.pid,
                     st.daemon_rss_kb as f64 / 1024.0,
                     st.active_sessions,
@@ -240,7 +240,8 @@ fn main() -> Result<()> {
                     st.total_p1_user_agents,
                     st.total_p2_delegated_agents,
                     st.svm_loaded,
-                    st.llm_model
+                    st.engine_id,
+                    if st.guardrails_enabled { "STRICT" } else { "OFF" }
                 );
                 for a in st.active_alerts {
                     println!("  [WATCHDOG {}] {}: {}", a.severity, a.component, a.message);
@@ -425,7 +426,7 @@ fn main() -> Result<()> {
                     println!("  Daemon:     OK (pid={}, RSS={:.1} MB)", st.pid, st.daemon_rss_kb as f64 / 1024.0);
                     println!("  SVM Router: {}", if st.svm_loaded { "LOADED" } else { "HEURISTIC FALLBACK" });
                     println!("  KV Pool:    {}/{} slots busy", st.busy_slm_slots, st.max_slm_slots);
-                    println!("  LLM Target: {} ({})", st.llm_endpoint, st.llm_model);
+                    println!("  Engine:     {} (guardrails={})", st.engine_id, if st.guardrails_enabled { "STRICT" } else { "OFF" });
                 }
                 Ok(_) => println!("  Daemon:     UNEXPECTED RESPONSE"),
                 Err(e) => println!("  Daemon:     NOT RUNNING ({})", e),

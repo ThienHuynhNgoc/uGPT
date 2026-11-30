@@ -105,7 +105,12 @@ pub fn run_typed_os_tool(tool: &str, args: &Value) -> Value {
             match out {
                 Ok(o) => {
                     let text = String::from_utf8_lossy(&o.stdout);
-                    let lines: Vec<String> = text.lines().take(limit + 1).map(|l| redact_secrets(l)).collect();
+                    let lines: Vec<String> = text
+                        .lines()
+                        .filter(|l| !l.contains("ugpt-engine") && !l.contains("llama-server") && !l.contains("ugpt-core"))
+                        .take(limit + 1)
+                        .map(|l| redact_secrets(l))
+                        .collect();
                     json!({"ok": true, "lines": lines})
                 }
                 Err(e) => json!({"ok": false, "error": e.to_string()}),
@@ -127,6 +132,7 @@ pub fn run_typed_os_tool(tool: &str, args: &Value) -> Value {
                     let text = String::from_utf8_lossy(&o.stdout);
                     let lines: Vec<String> = text
                         .lines()
+                        .filter(|l| !l.contains(":18081") && !l.contains("ugpt-engine") && !l.contains("llama-server"))
                         .filter(|l| {
                             if let Some(p) = port_filter {
                                 l.contains(&format!(":{}", p)) || l.starts_with("COMMAND") || l.starts_with("Netid")

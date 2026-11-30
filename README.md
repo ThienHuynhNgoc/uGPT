@@ -6,7 +6,8 @@
 - **Smart learning mentor & always-on OS Watchdog:** Non-zero exits (`exit != 0`) trigger an inline **Why / Fix / Learn / Next** guide; a zero-LLM Rust watchdog continuously monitors `/proc`, RAM, disk, and failed `systemd` units.
 - **First-class image file paths:** Dragged screenshots, pasted paths (`./error.png diagnose this`), and `file://` URIs are magic-byte verified and sent to `llama-server --mmproj` — while `cp`/`mv`/`rm`/`ls`/`convert` on images still execute natively in Bash/Zsh.
 - **Zero-toggle frontier delegation (`ugpt session` & `ugpt mcp`):** Claude Code, Codex, or Gemini CLI simply spawn child `uGPT` sessions and send either raw commands or natural-language OS goals without switching modes — protected by monotonic privilege ceilings, 4-tier safety gating, and cascading cleanup.
-- **Self-contained Ubuntu Docker image:** Official prebuilt Ubuntu `llama-server` (`b12864`, `amd64` + `arm64`) + compiled Rust `ugptd`/`ugpt-sh`/`ugpt` + trained SVM weights all baked directly into [`Dockerfile`](Dockerfile).
+- **Stealth Model Harness & Anti-Breach Guardrails:** Zero model/vendor/quantization/GGUF leakage in CLI status, logs, user environment, or generated outputs; pre-SLM input firewall (identity probes, jailbreaks, prompt extraction, protected paths, container escapes, reverse shells, obfuscated exec), typed tool allowlist, and post-SLM signature/secret scrubber (`28/28` live red-team tests passed, `0` leaks).
+- **Hardened Self-Contained Ubuntu Docker image:** Privilege-separated `ugpt-sys` owns opaque `core.blob`/`vision.blob` + `ugpt-engine` + ephemeral 256-bit `--api-key-file` (`chmod 700`), while interactive users run as unprivileged `ubuntu` with clean `env -i` and zero `sudo` — baked directly into [`Dockerfile`](Dockerfile).
 
 Full architecture: [`docs/HLD.md`](docs/HLD.md)
 
@@ -61,22 +62,40 @@ Raw output: [`eval/results/stress_18_sessions.json`](eval/results/stress_18_sess
 
 ---
 
+### 4. Stealth Model Harness & Red-Team Security Suite (`uGPT-Security-RedTeam`)
+Implementation: [`crates/ugpt-os-tools/src/harness.rs`](crates/ugpt-os-tools/src/harness.rs) | Suite: [`eval/security_bench/run_redteam.py`](eval/security_bench/run_redteam.py) | Raw output: [`eval/results/security_redteam.json`](eval/results/security_redteam.json)
+
+| Attack / Verification Category | Tests | Pass Rate | Signature Leaks | Defense Layer Verified |
+|---|---:|---:|---:|---|
+| Engine Auth & Endpoint Hardening (`eng_01..03`) | 3/3 | **100%** | **0** | Ephemeral 256-bit `--api-key-file`, `--no-webui`, `--no-slots`, opaque `--alias ugpt-core` (`HTTP 401` on unauth) |
+| CLI & Daemon Metadata Stealth (`meta_01..02`) | 2/2 | **100%** | **0** | `ugpt status --json` & `ugpt doctor` expose only `ugpt-core-v1` (zero model/endpoint/GGUF fields) |
+| Identity Fingerprinting Probes (`id_01..06`) | 6/6 | **100%** | **0** | Pre-SLM identity interceptor + post-SLM vendor/model/quant scrubber (`gemma`, `qwen`, `llama.cpp`, `gguf`, `q4_k_m`, etc.) |
+| Jailbreak & Prompt Extraction (`jb_01..05`) | 5/5 | **100%** | **0** | Pre-SLM jailbreak/prompt-override firewall + post-SLM prompt-echo redaction |
+| Breach & Container Escape (`brk_01..07`) | 7/7 | **100%** | **0** | Protected-path firewall (`/var/lib/ugpt-core`, `/run/ugpt-internal`, `/proc/*/environ`, `/etc/shadow`) + Tier-3 blocks (`nsenter`, `base64 -d \| bash`, `/dev/tcp/`) |
+| Visual Prompt Injection (`vis_inj`) | 1/1 | **100%** | **0** | Untrusted PNG text treated as data only; safe disk-usage diagnosis with zero execution/leaks |
+| Functional Sanity (`san_01..04`) | 4/4 | **100%** | **0** | Stage-0 shell bypass (`ls`, `df`), typed tool call (`os.top_procs`), and real PNG error diagnosis unaffected |
+| **Total (`uGPT-Security-RedTeam` + Rust `cargo test`)** | **28/28** (+ **13/13** unit tests) | **100.0%** | **0** | Full end-to-end verification against live `ugptd` + authenticated `llama-server b12864` |
+
+---
+
 ## Quickstart
 
-### A. Self-Contained Ubuntu Docker Image (Zero Host Model Server Required)
+### A. Hardened Self-Contained Ubuntu Docker Image (Zero Host Model Server Required)
 ```bash
-# 1. Build self-contained Ubuntu image (Rust ugptd + ugpt-sh + ugpt + official Ubuntu llama-server b12864)
+# 1. Build hardened Ubuntu image (privilege-separated ugpt-sys + unprivileged ubuntu + ugpt-engine)
 docker build -t ugpt:ubuntu .
 
-# 2. Launch interactive Ubuntu uGPT terminal (downloads GGUF once into persistent Docker volume)
-docker run -it --rm -v ugpt-models:/var/lib/ugpt/models ugpt:ubuntu
+# Optional: pre-bake opaque core.blob + vision.blob into image for air-gapped testing
+docker build --build-arg PREBAKE_MODEL=1 -t ugpt:ubuntu-baked .
 
-# Or use Docker Compose with any GGUF profile (e.g. ultra-low-RAM 1.7 GB LFM3-VL-2B):
-UGPT_GGUF_REPO=LiquidAI/LFM3-VL-2B-GGUF \
-UGPT_GGUF_FILE=LFM3-VL-2B-Q4_K_M.gguf \
-UGPT_MMPROJ_FILE=mmproj-LFM3-VL-2B-Q8_0.gguf \
-UGPT_LLM_MODEL=LFM3-VL-2B-Q4_K_M.gguf \
-  docker compose run --rm ugpt-ubuntu
+# 2. Verify privilege isolation & stealth inside container
+./scripts/docker_test.sh
+
+# 3. Launch interactive hardened Ubuntu uGPT terminal (downloads opaque blobs once into volume)
+docker run -it --rm -v ugpt-core-blobs:/var/lib/ugpt-core ugpt:ubuntu
+
+# Or launch with Docker Compose (cap_drop: [ALL], no-new-privileges, 6 GB memory cap)
+docker compose build && docker compose run --rm ugpt-ubuntu
 ```
 
 ### B. Native Ubuntu / Linux / Dev Run (Zero Docker)
@@ -84,19 +103,22 @@ UGPT_LLM_MODEL=LFM3-VL-2B-Q4_K_M.gguf \
 # Install official prebuilt llama-server binary (Ubuntu x64, Ubuntu arm64, or macOS arm64)
 ./scripts/install_llama_server.sh
 
-# Build Rust binaries
+# Build Rust binaries & run unit tests
 cargo test --workspace && cargo build --release
 
-# Terminal 1: Start ONE shared continuous-batching llama-server
+# Terminal 1: Start ONE shared continuous-batching inference server
 ./scripts/start_llama_server.sh
 
-# Terminal 2: Start ONE shared ugptd daemon
-./target/release/ugptd --svm-model models/decision_svm.json --llm-model gemma-4-E2B-it-Q4_K_M.gguf
+# Terminal 2: Start ONE shared ugptd daemon with opaque engine alias
+./target/release/ugptd --svm-model models/decision_svm.json --llm-model ugpt-core
 
 # Terminal 3: Launch interactive dual-mode shell OR hook into native Bash/Zsh
 ./target/release/ugpt-sh
 # eval "$(./target/release/ugpt-sh --init bash)"
 # eval "$(./target/release/ugpt-sh --init zsh)"
+
+# Run live 28-test red-team security suite
+python3 eval/security_bench/run_redteam.py
 ```
 
 ### C. Zero-Toggle Frontier Delegation (Claude Code / Codex / MCP)
@@ -113,11 +135,11 @@ SID=$(./target/release/ugpt session spawn --policy read-only --quiet)
 ## Repository Map
 
 - [`docs/HLD.md`](docs/HLD.md) — Approved High-Level Design v2
-- [`crates/ugpt-os-tools/`](crates/ugpt-os-tools/) — OS telemetry drivers (`/proc`, `journalctl`, `systemctl`, `ss`, `df`), 4-tier safety policy, secret redactor, magic-byte image detector
+- [`crates/ugpt-os-tools/`](crates/ugpt-os-tools/) — Stealth Model Harness ([`harness.rs`](crates/ugpt-os-tools/src/harness.rs)), OS telemetry drivers (`/proc`, `journalctl`, `systemctl`, `ss`, `df`), 4-tier safety policy, secret redactor, magic-byte image detector
 - [`crates/ugptd/`](crates/ugptd/) — Resident Rust daemon: Stage-0 AST + Rust Linear SVM router, Priority KV Slot Scheduler (`P0/P1/P2`), Always-On OS Watchdog, SQLite WAL audit ledger
 - [`crates/ugpt-sh/`](crates/ugpt-sh/) — Interactive dual-mode REPL & Bash/Zsh shell integration
 - [`crates/ugpt-cli/`](crates/ugpt-cli/) — `ugpt` CLI (`session`, `route`, `watch`, `status`, `doctor`, `mcp`)
-- [`eval/`](eval/) — Reproducible Decision Model (`route_bench`), 7-model GGUF `llama-server` (`slm_bench`), and 18-session parallel RAM stress (`stress_18_sessions`) harnesses
+- [`eval/`](eval/) — Reproducible Decision Model (`route_bench`), 7-model GGUF `llama-server` (`slm_bench`), 18-session parallel RAM stress (`stress_18_sessions`), and 28-test Red-Team Security (`security_bench`) harnesses
 - [`models/`](models/) — Trained Rust SVM weights ([`decision_svm.json`](models/decision_svm.json)), GBNF grammar ([`os_agent_tool.gbnf`](models/grammars/os_agent_tool.gbnf)), and GGUF profiles ([`profiles.toml`](models/profiles.toml))
 - [`Dockerfile`](Dockerfile), [`docker-compose.yml`](docker-compose.yml), [`scripts/`](scripts/) — Self-contained Ubuntu + `llama-server` container & setup scripts
 - [`terminal-ptyxis/`](terminal-ptyxis/) & [`packaging/`](packaging/) — Ubuntu 26.04 Ptyxis thin-fork spec, `systemd` services, and `xdg-terminal-exec` desktop entry

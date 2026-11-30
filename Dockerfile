@@ -1,17 +1,21 @@
-# Self-Contained Ubuntu Docker Image for uGPT (Rust ugptd + ugpt-sh + ugpt + official Ubuntu llama-server)
-# ZERO MLX — 100% standard Ubuntu Linux + GGUF + continuous-batching llama.cpp!
+# Hardened Self-Contained Ubuntu Docker Image for uGPT
+# Features:
+#   - Privilege separation: non-login `ugpt-sys` owns opaque model blobs + engine + keys (`chmod 700`)
+#   - Interactive user `ubuntu` has NO sudo, NO root access, NO access to `/var/lib/ugpt-core` or engine API key
+#   - Ephemeral 256-bit bearer auth (`--api-key-file`), `--no-webui`, `--no-slots`, opaque `--alias ugpt-core`
+#   - Best empirically verified GGUF multimodal winner (`17/18 = 94.4%`, `75 tok/s`, `3/3` PNG Vision)
+#   - Zero model/vendor names exposed in user env, CLI status, logs, or replies
 #
 # Build:
 #   docker build -t ugpt:ubuntu .
-#
-# Run (100% self-contained! Downloads GGUF once into mounted volume, starts llama-server + ugptd, drops into ugpt-sh):
-#   docker run -it --rm -v ugpt-models:/var/lib/ugpt/models ugpt:ubuntu
-#
-# Or connect to an external llama-server / Ollama container without launching local llama-server:
-#   docker run -it --rm -e UGPT_EMBEDDED_LLM=0 -e UGPT_LLM_URL=http://llama-server:8081/v1 ugpt:ubuntu
+# Optional (bake opaque weights right into image for offline air-gapped testing):
+#   docker build --build-arg PREBAKE_MODEL=1 -t ugpt:ubuntu-baked .
+# Run:
+#   docker run -it --rm -v ugpt-core-blobs:/var/lib/ugpt-core ugpt:ubuntu
 
 ARG UBUNTU_TAG=24.04
 ARG LLAMA_TAG=b12864
+ARG PREBAKE_MODEL=0
 
 FROM rust:1.86-slim-bookworm AS builder
 WORKDIR /src
@@ -25,56 +29,83 @@ RUN cargo build --release --workspace
 FROM ubuntu:${UBUNTU_TAG} AS runtime
 ARG TARGETARCH
 ARG LLAMA_TAG=b12864
+ARG PREBAKE_MODEL=0
+# Best verified GGUF winner (only used inside root-only bootstrap config, never exported to user env!)
+ARG CORE_REPO=unsloth/gemma-4-E2B-it-GGUF
+ARG CORE_WEIGHTS=gemma-4-E2B-it-Q4_K_M.gguf
+ARG CORE_VISION=mmproj-F16.gguf
 
 ENV DEBIAN_FRONTEND=noninteractive \
-    UGPT_SOCKET=/tmp/ugptd.sock \
-    UGPT_EMBEDDED_LLM=1 \
-    UGPT_LLM_URL=http://127.0.0.1:8081/v1 \
-    UGPT_GGUF_REPO=unsloth/gemma-4-E2B-it-GGUF \
-    UGPT_GGUF_FILE=gemma-4-E2B-it-Q4_K_M.gguf \
-    UGPT_MMPROJ_FILE=mmproj-F16.gguf \
-    UGPT_LLM_MODEL=gemma-4-E2B-it-Q4_K_M.gguf \
-    UGPT_MODELS_DIR=/var/lib/ugpt/models \
-    UGPT_SVM_MODEL=/opt/ugpt/models/decision_svm.json \
-    UGPT_LEDGER_DB=/var/lib/ugpt/ledger.db \
-    UGPT_MAX_SLOTS=6 \
-    UGPT_CTX_SIZE=24576 \
-    LD_LIBRARY_PATH=/opt/llama \
     TERM=xterm-256color
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     bash zsh ca-certificates curl jq htop procps iproute2 net-tools \
-    file sqlite3 vim-tiny less lsof dnsutils sudo python3 libgomp1 \
+    file sqlite3 vim-tiny less lsof dnsutils python3 libgomp1 \
     && rm -rf /var/lib/apt/lists/* \
-    && mkdir -p /opt/ugpt/models /opt/llama /var/lib/ugpt/models /workspace
+    # Create strict privilege-separated accounts:
+    #   ugpt-sys    : non-login system account owning model blobs, logs, and private engine key
+    #   ugpt-client : group granted ONLY socket access to /run/ugpt/ugptd.sock
+    #   ubuntu      : unprivileged interactive user (NO sudo, NO access to ugpt-sys files)
+    && groupadd -r ugpt-sys \
+    && groupadd -r ugpt-client \
+    && useradd -r -g ugpt-sys -s /usr/sbin/nologin -d /nonexistent ugpt-sys \
+    && (id -u ubuntu >/dev/null 2>&1 || useradd -m -s /bin/bash ubuntu) \
+    && usermod -aG ugpt-client ubuntu \
+    && mkdir -p /opt/ugpt-core/bin /opt/ugpt-core/lib /opt/ugpt/models \
+                /var/lib/ugpt-core /var/log/ugpt-core /run/ugpt-internal /run/ugpt \
+                /etc/ugpt-core /home/ubuntu/workspace \
+    && chown -R ugpt-sys:ugpt-sys /opt/ugpt-core /var/lib/ugpt-core /var/log/ugpt-core /run/ugpt-internal \
+    && chmod 700 /opt/ugpt-core /var/lib/ugpt-core /var/log/ugpt-core /run/ugpt-internal /etc/ugpt-core \
+    && chown ugpt-sys:ugpt-client /run/ugpt && chmod 750 /run/ugpt \
+    && chown -R ubuntu:ubuntu /home/ubuntu/workspace
 
-# Install official prebuilt Ubuntu llama-server (works on both amd64 and arm64 Docker hosts!)
+# Install official prebuilt Ubuntu inference binary under opaque `ugpt-engine` path owned by ugpt-sys
 RUN set -eux; \
     if [ "${TARGETARCH}" = "arm64" ]; then \
       ASSET="llama-${LLAMA_TAG}-bin-ubuntu-arm64.tar.gz"; \
     else \
       ASSET="llama-${LLAMA_TAG}-bin-ubuntu-x64.tar.gz"; \
     fi; \
-    curl -fL "https://github.com/ggml-org/llama.cpp/releases/download/${LLAMA_TAG}/${ASSET}" -o /tmp/llama.tar.gz; \
-    tar -xzf /tmp/llama.tar.gz -C /opt/llama --strip-components=1; \
-    rm -f /tmp/llama.tar.gz; \
-    ln -sf /opt/llama/llama-server /usr/local/bin/llama-server; \
-    llama-server --version || true
+    curl -fL "https://github.com/ggml-org/llama.cpp/releases/download/${LLAMA_TAG}/${ASSET}" -o /tmp/engine.tar.gz; \
+    tar -xzf /tmp/engine.tar.gz -C /opt/ugpt-core/lib --strip-components=1; \
+    rm -f /tmp/engine.tar.gz; \
+    mv /opt/ugpt-core/lib/llama-server /opt/ugpt-core/bin/ugpt-engine; \
+    rm -f /opt/ugpt-core/lib/llama-* /opt/ugpt-core/lib/rpc-server 2>/dev/null || true; \
+    chown -R ugpt-sys:ugpt-sys /opt/ugpt-core; \
+    chmod 700 /opt/ugpt-core /opt/ugpt-core/bin /opt/ugpt-core/bin/ugpt-engine
 
-COPY --from=builder /src/target/release/ugptd /usr/local/bin/ugptd
+# Store root-only bootstrap manifest (chmod 600 root:root — invisible to ubuntu user!)
+RUN printf 'CORE_URL=https://huggingface.co/%s/resolve/main/%s\nVISION_URL=https://huggingface.co/%s/resolve/main/%s\n' \
+      "${CORE_REPO}" "${CORE_WEIGHTS}" "${CORE_REPO}" "${CORE_VISION}" > /etc/ugpt-core/bootstrap.conf \
+    && chmod 600 /etc/ugpt-core/bootstrap.conf
+
+# Optional air-gapped prebake into opaque blobs
+RUN if [ "${PREBAKE_MODEL}" = "1" ]; then \
+      . /etc/ugpt-core/bootstrap.conf; \
+      curl -fL "$CORE_URL" -o /var/lib/ugpt-core/core.blob; \
+      curl -fL "$VISION_URL" -o /var/lib/ugpt-core/vision.blob; \
+      chown ugpt-sys:ugpt-sys /var/lib/ugpt-core/*.blob; \
+      chmod 600 /var/lib/ugpt-core/*.blob; \
+    fi
+
+COPY --from=builder /src/target/release/ugptd /opt/ugpt-core/bin/ugptd
 COPY --from=builder /src/target/release/ugpt-sh /usr/local/bin/ugpt-sh
 COPY --from=builder /src/target/release/ugpt /usr/local/bin/ugpt
-COPY models/decision_svm.json models/profiles.toml /opt/ugpt/models/
-COPY models/grammars/ /opt/ugpt/models/grammars/
-COPY eval/slm_bench/fixtures/ /opt/ugpt/fixtures/
-COPY scripts/start_llama_server.sh /usr/local/bin/ugpt-llama-server
-COPY scripts/docker_entrypoint.sh /usr/local/bin/ugpt-entrypoint
+COPY models/decision_svm.json /opt/ugpt-core/decision_svm.json
+COPY eval/slm_bench/fixtures/ /home/ubuntu/workspace/samples/
+COPY scripts/docker_entrypoint.sh /usr/local/sbin/ugpt-entrypoint
 
-RUN chmod +x /usr/local/bin/ugpt-entrypoint /usr/local/bin/ugpt-llama-server \
+RUN chown ugpt-sys:ugpt-sys /opt/ugpt-core/bin/ugptd /opt/ugpt-core/decision_svm.json \
+    && chmod 700 /opt/ugpt-core/bin/ugptd \
+    && chmod 600 /opt/ugpt-core/decision_svm.json \
+    && chmod 755 /usr/local/bin/ugpt /usr/local/bin/ugpt-sh \
+    && chmod 700 /usr/local/sbin/ugpt-entrypoint \
+    && chown -R ubuntu:ubuntu /home/ubuntu/workspace \
+    && echo 'export UGPT_SOCKET=/run/ugpt/ugptd.sock' >> /etc/bash.bashrc \
     && echo 'eval "$(ugpt-sh --init bash)"' >> /etc/bash.bashrc \
-    && (echo 'eval "$(ugpt-sh --init zsh)"' >> /etc/zsh/zshrc || true)
+    && (printf 'export UGPT_SOCKET=/run/ugpt/ugptd.sock\neval "$(ugpt-sh --init zsh)"\n' >> /etc/zsh/zshrc || true)
 
-VOLUME ["/var/lib/ugpt/models"]
-WORKDIR /workspace
-ENTRYPOINT ["/usr/local/bin/ugpt-entrypoint"]
+VOLUME ["/var/lib/ugpt-core"]
+WORKDIR /home/ubuntu/workspace
+ENTRYPOINT ["/usr/local/sbin/ugpt-entrypoint"]
 CMD ["ugpt-sh"]

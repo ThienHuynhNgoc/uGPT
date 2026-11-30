@@ -1,10 +1,12 @@
-# Self-contained Ubuntu Docker Compose stack for uGPT (100% GGUF + llama.cpp, ZERO MLX)
+# Hardened Self-Contained Ubuntu Docker Compose stack for uGPT
 # Usage:
+#   docker compose build
 #   docker compose run --rm ugpt-ubuntu
 #
-# Or switch model profile via env vars:
-#   UGPT_GGUF_REPO=unsloth/Qwen3.5-4B-GGUF UGPT_GGUF_FILE=Qwen3.5-4B-Q4_K_M.gguf docker compose run --rm ugpt-ubuntu
-#   UGPT_GGUF_REPO=LiquidAI/LFM3-VL-2B-GGUF UGPT_GGUF_FILE=LFM3-VL-2B-Q4_K_M.gguf UGPT_MMPROJ_FILE=mmproj-LFM3-VL-2B-Q8_0.gguf docker compose run --rm ugpt-ubuntu
+# Security:
+#   - ugpt-engine + opaque model blobs + 256-bit API key isolated under non-login `ugpt-sys`
+#   - Interactive user drops to unprivileged `ubuntu` with clean environment (zero model/vendor exposure)
+#   - Memory capped at 6 GB across all parallel sessions
 
 services:
   ugpt-ubuntu:
@@ -14,26 +16,31 @@ services:
       args:
         UBUNTU_TAG: ${UBUNTU_TAG:-24.04}
         LLAMA_TAG: ${LLAMA_TAG:-b12864}
+        PREBAKE_MODEL: ${PREBAKE_MODEL:-0}
     image: ugpt:ubuntu
     container_name: ugpt-ubuntu
     stdin_open: true
     tty: true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+    security_opt:
+      - no-new-privileges:true
     environment:
       UGPT_EMBEDDED_LLM: ${UGPT_EMBEDDED_LLM:-1}
-      UGPT_LLM_URL: ${UGPT_LLM_URL:-http://127.0.0.1:8081/v1}
-      UGPT_GGUF_REPO: ${UGPT_GGUF_REPO:-unsloth/gemma-4-E2B-it-GGUF}
-      UGPT_GGUF_FILE: ${UGPT_GGUF_FILE:-gemma-4-E2B-it-Q4_K_M.gguf}
-      UGPT_MMPROJ_FILE: ${UGPT_MMPROJ_FILE:-mmproj-F16.gguf}
-      UGPT_LLM_MODEL: ${UGPT_LLM_MODEL:-gemma-4-E2B-it-Q4_K_M.gguf}
       UGPT_MAX_SLOTS: ${UGPT_MAX_SLOTS:-6}
       UGPT_CTX_SIZE: ${UGPT_CTX_SIZE:-24576}
     volumes:
-      - ugpt-models:/var/lib/ugpt/models
-      - .:/workspace:rw
+      - ugpt-core-blobs:/var/lib/ugpt-core
     deploy:
       resources:
         limits:
           memory: 6G
 
 volumes:
-  ugpt-models:
+  ugpt-core-blobs:

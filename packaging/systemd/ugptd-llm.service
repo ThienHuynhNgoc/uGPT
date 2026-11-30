@@ -1,15 +1,21 @@
 [Unit]
-Description=uGPT Shared Continuous-Batching SLM Runtime (llama-server GGUF + Vision mmproj)
+Description=uGPT Private Authenticated Core Engine (Isolated Loopback + Opaque Blobs)
 After=network.target
 
 [Service]
 Type=simple
-ExecStart=/usr/local/bin/llama-server \
-  --model /var/lib/ugpt/models/Qwen3.5-2B-Q4_K_M.gguf \
-  --mmproj /var/lib/ugpt/models/unsloth_Qwen3.5-2B-GGUF_mmproj-F16.gguf \
-  --alias Qwen3.5-2B-Q4_K_M.gguf \
+User=ugpt-sys
+Group=ugpt-sys
+Environment=LD_LIBRARY_PATH=/opt/ugpt-core/lib
+ExecStart=/opt/ugpt-core/bin/ugpt-engine \
+  --model /var/lib/ugpt-core/core.blob \
+  --mmproj /var/lib/ugpt-core/vision.blob \
+  --alias ugpt-core \
   --host 127.0.0.1 \
-  --port 8081 \
+  --port 18081 \
+  --api-key-file /run/ugpt-internal/engine.key \
+  --no-webui \
+  --no-slots \
   --parallel 6 \
   --ctx-size 24576 \
   --batch-size 2048 \
@@ -22,9 +28,12 @@ ExecStart=/usr/local/bin/llama-server \
   --reasoning-budget 0
 Restart=always
 RestartSec=5
-MemoryMax=3500M
+MemoryMax=5000M
 CPUQuota=300%
 OOMScoreAdjust=-500
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadOnlyPaths=/var/lib/ugpt-core /run/ugpt-internal
 
 [Install]
 WantedBy=multi-user.target

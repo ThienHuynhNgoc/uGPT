@@ -1,20 +1,27 @@
 [Unit]
-Description=uGPT Shared-SLM OS Terminal Daemon
+Description=uGPT Hardened Shared-SLM OS Terminal Daemon
 After=network.target ugptd-llm.service
 
 [Service]
 Type=simple
-ExecStart=/usr/local/bin/ugptd \
-  --socket %t/ugptd.sock \
-  --llm-url http://127.0.0.1:8081/v1 \
-  --llm-model Qwen3.5-2B-Q4_K_M.gguf \
-  --svm-model /usr/share/ugpt/models/decision_svm.json \
-  --ledger-db %h/.local/share/ugpt/ledger.db \
+User=ugpt-sys
+Group=ugpt-sys
+ExecStart=/opt/ugpt-core/bin/ugptd \
+  --socket /run/ugpt/ugptd.sock \
+  --socket-mode 660 \
+  --llm-url http://127.0.0.1:18081/v1 \
+  --llm-model ugpt-core \
+  --llm-api-key-file /run/ugpt-internal/engine.key \
+  --svm-model /opt/ugpt-core/decision_svm.json \
+  --ledger-db /var/lib/ugpt-core/ledger.db \
   --max-slots 6
 Restart=on-failure
 RestartSec=2
 MemoryMax=256M
 CPUQuota=100%
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/run/ugpt /var/lib/ugpt-core
 
 [Install]
-WantedBy=default.target
+WantedBy=multi-user.target
