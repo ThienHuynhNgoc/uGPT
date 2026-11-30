@@ -1,0 +1,44 @@
+services:
+  ugpt-ubuntu:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        UBUNTU_TAG: ${UBUNTU_TAG:-24.04}
+    image: ugpt:ubuntu
+    container_name: ugpt-ubuntu
+    stdin_open: true
+    tty: true
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      UGPT_LLM_URL: ${UGPT_LLM_URL:-http://host.docker.internal:8081/v1}
+      UGPT_LLM_MODEL: ${UGPT_LLM_MODEL:-lmstudio-community/Qwen3.5-2B-MLX-4bit}
+      UGPT_MAX_SLOTS: ${UGPT_MAX_SLOTS:-6}
+    volumes:
+      - .:/workspace:rw
+
+  # Optional self-contained CPU/GPU llama-server inside Docker:
+  # Run via: docker compose --profile local-llm up -d llama-server && docker compose run --rm -e UGPT_LLM_URL=http://llama-server:8081/v1 ugpt-ubuntu
+  llama-server:
+    profiles: ["local-llm"]
+    image: ghcr.io/ggml-org/llama.cpp:server
+    container_name: ugpt-llama-server
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./models/gguf:/models:ro
+    command: >
+      --model /models/${UGPT_GGUF_FILE:-Qwen3.5-2B-Q4_K_M.gguf}
+      --host 0.0.0.0
+      --port 8081
+      --parallel 6
+      --ctx-size 24576
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+      --cache-reuse 512
+      --flash-attn on
+    deploy:
+      resources:
+        limits:
+          memory: 3500M

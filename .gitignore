@@ -1,0 +1,20 @@
+# Build & virtual environments
+target/
+.venv*/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Runtime state & temp files
+*.db
+*.db-wal
+*.db-shm
+*.sock
+/tmp/
+eval/results/*.tmp
+
+# Large model weights (never commit GGUF/safetensors)
+*.gguf
+*.safetensors
+*.bin
+*.onnx

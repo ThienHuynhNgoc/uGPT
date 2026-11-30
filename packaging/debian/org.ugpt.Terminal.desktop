@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=uGPT Terminal
+Comment=AI-Powered Ubuntu Terminal (Ptyxis + Shared-SLM ugptd Engine)
+Exec=ugpt-terminal
+Icon=utilities-terminal
+Type=Application
+Categories=System;TerminalEmulator;
+StartupNotify=true
+X-ExecArg=-e

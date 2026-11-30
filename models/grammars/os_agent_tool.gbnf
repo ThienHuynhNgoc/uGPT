@@ -1,0 +1,20 @@
+# GBNF grammar constraining uGPT SLM tool calls & structured replies in llama.cpp
+# Prevents schema echo ($defs) and conversational drift on 0.8B-4B models.
+
+root ::= tool-call | guide-reply | direct-answer
+
+tool-call ::= "{" ws "\"action\"" ws ":" ws "\"tool\"" ws "," ws "\"tool\"" ws ":" ws tool-name ws "," ws "\"args\"" ws ":" ws json-object ws "," ws "\"reason\"" ws ":" ws json-string ws "}"
+
+guide-reply ::= "{" ws "\"action\"" ws ":" ws "\"guide\"" ws "," ws "\"why\"" ws ":" ws json-string ws "," ws "\"fix_cmd\"" ws ":" ws json-string ws "," ws "\"learn_tip\"" ws ":" ws json-string ws "," ws "\"next_step\"" ws ":" ws json-string ws "}"
+
+direct-answer ::= "{" ws "\"action\"" ws ":" ws "\"answer\"" ws "," ws "\"summary\"" ws ":" ws json-string ws "," ws "\"next_step\"" ws ":" ws json-string ws "}"
+
+tool-name ::= "\"os.metrics\"" | "\"os.top_procs\"" | "\"os.journal\"" | "\"os.service_status\"" | "\"os.service_action\"" | "\"os.ports\"" | "\"os.disk_usage\"" | "\"os.pkg_search\"" | "\"os.pkg_install\"" | "\"shell.history\"" | "\"shell.run\"" | "\"session.spawn\"" | "\"policy.refuse\""
+
+json-value ::= json-object | json-array | json-string | json-number | "true" | "false" | "null"
+json-object ::= "{" ws ( json-pair ( "," ws json-pair )* )? ws "}"
+json-pair ::= json-string ws ":" ws json-value
+json-array ::= "[" ws ( json-value ( "," ws json-value )* )? ws "]"
+json-string ::= "\"" ( [^"\\\x7F\x00-\x1F] | "\\" ( ["\\/bfnrt] | "u" [0-9a-fA-F]{4} ) )* "\""
+json-number ::= "-"? ("0" | [1-9] [0-9]*) ("." [0-9]+)? ([eE] [+-]? [0-9]+)?
+ws ::= [ \t\n\r]*

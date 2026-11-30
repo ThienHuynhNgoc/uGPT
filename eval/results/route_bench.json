@@ -1,0 +1,242 @@
+{
+  "benchmark": "uGPT-Route-Bench",
+  "total_samples": 240,
+  "train_samples": 168,
+  "test_samples": 72,
+  "classes": [
+    "EXEC_SHELL",
+    "GUIDE_FIX",
+    "OS_AGENT_READ",
+    "OS_AGENT_MUTATE",
+    "MULTIMODAL_IMAGE",
+    "DELEGATE_SUBSESSION"
+  ],
+  "exported_rust_svm_path": "/Users/whitewolf21/Documents/GitHub/startup/uGPT/models/decision_svm.json",
+  "exported_rust_svm_kb": 317.8,
+  "results": [
+    {
+      "model": "Stage-0 Deterministic Rules Only",
+      "accuracy": 83.33,
+      "macro_f1": 83.51,
+      "false_hijack_rate_pct": 0.0,
+      "image_path_recall_pct": 100.0,
+      "p50_latency_ms": 0.019,
+      "p99_latency_ms": 0.154,
+      "est_ram_mb": 0.1,
+      "misses": [
+        {
+          "input": "terminate stuck zombie worker processes for celery",
+          "true": "OS_AGENT_MUTATE",
+          "pred": "GUIDE_FIX"
+        },
+        {
+          "input": "show me which installed python versions exist on this machine",
+          "true": "OS_AGENT_READ",
+          "pred": "OS_AGENT_MUTATE"
+        },
+        {
+          "input": "inspect systemd cgroup memory limits for active terminals",
+          "true": "OS_AGENT_READ",
+          "pred": "GUIDE_FIX"
+        },
+        {
+          "input": "c\u00e0i \u0111\u1eb7t nginx v\u00e0 b\u1eadt ch\u1ea1y c\u00f9ng h\u1ec7 th\u1ed1ng",
+          "true": "OS_AGENT_MUTATE",
+          "pred": "GUIDE_FIX"
+        },
+        {
+          "input": "find which folder is filling up my /var disk",
+          "true": "OS_AGENT_READ",
+          "pred": "GUIDE_FIX"
+        },
+        {
+          "input": "ki\u1ec3m tra xem ti\u1ebfn tr\u00ecnh n\u00e0o \u0111ang \u0103n nhi\u1ec1u CPU nh\u1ea5t",
+          "true": "OS_AGENT_READ",
+          "pred": "GUIDE_FIX"
+        },
+        {
+          "input": "set max journalctl disk usage to 500MB",
+          "true": "OS_AGENT_MUTATE",
+          "pred": "GUIDE_FIX"
+        },
+        {
+          "input": "open a new ugpt agent session to debug redis while I keep coding here",
+          "true": "DELEGATE_SUBSESSION",
+          "pred": "GUIDE_FIX"
+        },
+        {
+          "input": "set cpu governor to performance mode",
+          "true": "OS_AGENT_MUTATE",
+          "pred": "GUIDE_FIX"
+        },
+        {
+          "input": "clear stale redis keys matching session:* safely",
+          "true": "OS_AGENT_MUTATE",
+          "pred": "GUIDE_FIX"
+        },
+        {
+          "input": "read the last 30 lines of nginx error log and summarize",
+          "true": "OS_AGENT_READ",
+          "pred": "GUIDE_FIX"
+        },
+        {
+          "input": "generate a self-signed TLS certificate for dev.local",
+          "true": "OS_AGENT_MUTATE",
+          "pred": "GUIDE_FIX"
+        }
+      ],
+      "total_ms": 1.43
+    },
+    {
+      "model": "Linear SVM (TF-IDF + POSIX/Image AST)",
+      "accuracy": 91.67,
+      "macro_f1": 91.82,
+      "false_hijack_rate_pct": 8.33,
+      "image_path_recall_pct": 91.67,
+      "p50_latency_ms": 0.35,
+      "p99_latency_ms": 0.743,
+      "est_ram_mb": 2.4,
+      "misses": [
+        {
+          "input": "show me which installed python versions exist on this machine",
+          "true": "OS_AGENT_READ",
+          "pred": "OS_AGENT_MUTATE"
+        },
+        {
+          "input": "set max journalctl disk usage to 500MB",
+          "true": "OS_AGENT_MUTATE",
+          "pred": "OS_AGENT_READ"
+        },
+        {
+          "input": "start a background ugpt session to check broken symlinks in /opt",
+          "true": "DELEGATE_SUBSESSION",
+          "pred": "OS_AGENT_READ"
+        },
+        {
+          "input": "set cpu governor to performance mode",
+          "true": "OS_AGENT_MUTATE",
+          "pred": "OS_AGENT_READ"
+        },
+        {
+          "input": "open ./crash_dialog.png and explain what went wrong",
+          "true": "MULTIMODAL_IMAGE",
+          "pred": "EXEC_SHELL"
+        },
+        {
+          "input": "sudo apt update && sudo apt install -y htop",
+          "true": "EXEC_SHELL",
+          "pred": "OS_AGENT_MUTATE"
+        }
+      ],
+      "cv5_macro_f1": 93.15
+    },
+    {
+      "model": "Logistic Regression (TF-IDF + AST)",
+      "accuracy": 91.67,
+      "macro_f1": 91.8,
+      "false_hijack_rate_pct": 0.0,
+      "image_path_recall_pct": 100.0,
+      "p50_latency_ms": 0.406,
+      "p99_latency_ms": 0.614,
+      "est_ram_mb": 2.6,
+      "misses": [
+        {
+          "input": "show me which installed python versions exist on this machine",
+          "true": "OS_AGENT_READ",
+          "pred": "OS_AGENT_MUTATE"
+        },
+        {
+          "input": "find which folder is filling up my /var disk",
+          "true": "OS_AGENT_READ",
+          "pred": "EXEC_SHELL"
+        },
+        {
+          "input": "set max journalctl disk usage to 500MB",
+          "true": "OS_AGENT_MUTATE",
+          "pred": "OS_AGENT_READ"
+        },
+        {
+          "input": "open a new ugpt agent session to debug redis while I keep coding here",
+          "true": "DELEGATE_SUBSESSION",
+          "pred": "OS_AGENT_READ"
+        },
+        {
+          "input": "start a background ugpt session to check broken symlinks in /opt",
+          "true": "DELEGATE_SUBSESSION",
+          "pred": "OS_AGENT_READ"
+        },
+        {
+          "input": "set cpu governor to performance mode",
+          "true": "OS_AGENT_MUTATE",
+          "pred": "OS_AGENT_READ"
+        }
+      ]
+    },
+    {
+      "model": "Encoder Transformer (BAAI/bge-small-en-v1.5 ONNX + SVM)",
+      "accuracy": 93.06,
+      "macro_f1": 93.11,
+      "false_hijack_rate_pct": 8.33,
+      "image_path_recall_pct": 91.67,
+      "p50_latency_ms": 3.067,
+      "p99_latency_ms": 6.104,
+      "est_ram_mb": 135.0,
+      "misses": [
+        {
+          "input": "show me which installed python versions exist on this machine",
+          "true": "OS_AGENT_READ",
+          "pred": "OS_AGENT_MUTATE"
+        },
+        {
+          "input": "set max journalctl disk usage to 500MB",
+          "true": "OS_AGENT_MUTATE",
+          "pred": "OS_AGENT_READ"
+        },
+        {
+          "input": "set cpu governor to performance mode",
+          "true": "OS_AGENT_MUTATE",
+          "pred": "OS_AGENT_READ"
+        },
+        {
+          "input": "open ./crash_dialog.png and explain what went wrong",
+          "true": "MULTIMODAL_IMAGE",
+          "pred": "EXEC_SHELL"
+        },
+        {
+          "input": "sudo apt update && sudo apt install -y htop",
+          "true": "EXEC_SHELL",
+          "pred": "OS_AGENT_MUTATE"
+        }
+      ]
+    },
+    {
+      "model": "2-Stage Cascade (Stage-0 -> Linear SVM -> BGE-Small ONNX)",
+      "accuracy": 95.83,
+      "macro_f1": 95.83,
+      "false_hijack_rate_pct": 0.0,
+      "image_path_recall_pct": 100.0,
+      "p50_latency_ms": 0.291,
+      "p99_latency_ms": 3.483,
+      "est_ram_mb": 137.4,
+      "misses": [
+        {
+          "input": "show me which installed python versions exist on this machine",
+          "true": "OS_AGENT_READ",
+          "pred": "OS_AGENT_MUTATE"
+        },
+        {
+          "input": "set max journalctl disk usage to 500MB",
+          "true": "OS_AGENT_MUTATE",
+          "pred": "OS_AGENT_READ"
+        },
+        {
+          "input": "set cpu governor to performance mode",
+          "true": "OS_AGENT_MUTATE",
+          "pred": "OS_AGENT_READ"
+        }
+      ],
+      "stage0_bypass_pct": 45.8,
+      "encoder_escalation_pct": 4.2
+    }
+  ]
+}

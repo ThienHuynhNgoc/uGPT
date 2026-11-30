@@ -1,0 +1,26 @@
+[Unit]
+Description=uGPT Shared Continuous-Batching SLM Runtime (llama-server)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/llama-server \
+  --model /var/lib/ugpt/models/Qwen3.5-2B-Q4_K_M.gguf \
+  --host 127.0.0.1 \
+  --port 8081 \
+  --parallel 6 \
+  --ctx-size 24576 \
+  --batch-size 2048 \
+  --ubatch-size 512 \
+  --flash-attn on \
+  --cache-type-k q8_0 \
+  --cache-type-v q8_0 \
+  --cache-reuse 512
+Restart=always
+RestartSec=5
+MemoryMax=3500M
+CPUQuota=300%
+OOMScoreAdjust=-500
+
+[Install]
+WantedBy=multi-user.target

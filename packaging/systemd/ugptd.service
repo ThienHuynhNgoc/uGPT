@@ -1,0 +1,20 @@
+[Unit]
+Description=uGPT Shared-SLM OS Terminal Daemon
+After=network.target ugptd-llm.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/ugptd \
+  --socket %t/ugptd.sock \
+  --llm-url http://127.0.0.1:8081/v1 \
+  --llm-model lmstudio-community/Qwen3.5-2B-MLX-4bit \
+  --svm-model /usr/share/ugpt/models/decision_svm.json \
+  --ledger-db %h/.local/share/ugpt/ledger.db \
+  --max-slots 6
+Restart=on-failure
+RestartSec=2
+MemoryMax=256M
+CPUQuota=100%
+
+[Install]
+WantedBy=default.target

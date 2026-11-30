@@ -1,0 +1,99 @@
+# uGPT Pluggable Model Profiles (Verified HuggingFace Repo IDs — Dec 2026)
+# All defaults are populated and validated empirically by eval/route_bench & eval/slm_bench.
+
+[decision]
+# Default fast cascade: Stage 0 POSIX AST + Image Path Detector -> Rust Linear SVM (<0.3ms, <5MB RAM)
+backend = "svm_rust"
+weights_path = "models/decision_svm.json"
+escalation_confidence_threshold = 0.80
+
+[decision.optional_backends]
+laya_encoder = "convaiinnovations/laya"
+laya_typed = "convaiinnovations/laya-typed-decisions"
+kev_qwen35_2b = "chaoliangUNSW/Jev-Style-Qwen3.5-2B-Decision-MLX-bf16"
+liquid_d1_2b = "LiquidAI/d1-2B-GGUF"
+liquid_d1_omni_600m = "LiquidAI/d1-omni-600M-GGUF"
+
+[profiles.lite]
+description = "Ultra-low-RAM (<1 GB weights) native multimodal Linux + image path profile"
+mlx_model = "mlx-community/Qwen3.5-0.8B-4bit"
+gguf_model = "Qwen/Qwen3.5-0.8B"
+native_vision = true
+approx_ram_mb = 652
+parallel_slots = 6
+ctx_per_slot = 4096
+max_tokens = 256
+temperature = 0.0
+repetition_penalty = 1.05
+
+[profiles.balanced]
+description = "Default 8-16 GB RAM Linux/macOS native multimodal profile (strong CLI + tool calling + image paths)"
+mlx_model = "lmstudio-community/Qwen3.5-2B-MLX-4bit"
+gguf_model = "Qwen/Qwen3.5-2B"
+native_vision = true
+approx_ram_mb = 1749
+parallel_slots = 6
+ctx_per_slot = 4096
+max_tokens = 384
+temperature = 0.0
+repetition_penalty = 1.05
+
+[profiles.fast_hybrid]
+description = "LiquidAI LFM3 Tri-Hybrid VLM (minimal KV cache + high decode throughput)"
+mlx_model = "LiquidAI/LFM3-VL-2B-MLX-4bit"
+gguf_model = "LiquidAI/LFM3-VL-2B-GGUF"
+native_vision = true
+approx_ram_mb = 1609
+parallel_slots = 6
+ctx_per_slot = 4096
+max_tokens = 384
+temperature = 0.0
+repetition_penalty = 1.08
+
+[profiles.bonsai_ternary]
+description = "PrismML Ternary-Bonsai-2 4B 2-bit native VLM (high intelligence per byte)"
+mlx_model = "prism-ml/Ternary-Bonsai-2-4B-mlx-2bit"
+gguf_model = "prism-ml/Bonsai-4B-gguf"
+native_vision = true
+approx_ram_mb = 1952
+parallel_slots = 6
+ctx_per_slot = 4096
+max_tokens = 384
+temperature = 0.0
+repetition_penalty = 1.08
+
+[profiles.workstation]
+description = "Higher-accuracy 16-32 GB workstation profile (Qwen3.5-4B native VLM)"
+mlx_model = "mlx-community/Qwen3.5-4B-MLX-4bit"
+gguf_model = "Qwen/Qwen3.5-4B"
+native_vision = true
+approx_ram_mb = 3061
+parallel_slots = 6
+ctx_per_slot = 4096
+max_tokens = 512
+temperature = 0.0
+repetition_penalty = 1.05
+
+[profiles.nemotron_nano]
+description = "NVIDIA Nemotron-3-Nano 4B Hybrid Mamba-2+Attn (text-only; pair with OCR/vision sidecar)"
+mlx_model = "mlx-community/NVIDIA-Nemotron-3-Nano-4B-4bit"
+gguf_model = "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16"
+native_vision = false
+approx_ram_mb = 2254
+parallel_slots = 6
+ctx_per_slot = 4096
+max_tokens = 384
+temperature = 0.0
+repetition_penalty = 1.05
+
+[profiles.gemma4_e2b]
+description = "Google Gemma 4 E2B (requires repetition_penalty=1.15; benchmarked for tool-call safety)"
+mlx_model = "lmstudio-community/gemma-4-E2B-it-MLX-4bit"
+gguf_model = "google/gemma-4-E2B-it"
+native_vision = true
+approx_ram_mb = 4372
+parallel_slots = 4
+ctx_per_slot = 4096
+max_tokens = 384
+temperature = 0.1
+repetition_penalty = 1.15
