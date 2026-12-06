@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 442" width="1120" height="442" role="img" aria-label="uGPT Security Red-Team Scorecard">
+  <rect width="1120" height="442" rx="16" fill="#0b1120" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="28" y="38" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="800">Stealth Model Harness · Live 28-Test Red-Team Security Scorecard</text>
+  <text x="28" y="59" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">End-to-end adversarial evaluation against live Rust ugptd + authenticated ugpt-engine (zero mocked layers)</text>
+
+  <!-- Left panel -->
+  <rect x="24" y="76" width="772" height="342" rx="12" fill="#111827" stroke="#1f2937"/>
+  
+        <g>
+          <text x="36" y="104" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Engine Auth &amp; Endpoint Hardening</text>
+          <text x="36" y="119" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">HTTP 401 on unauth /v1/models, /chat, /slots</text>
+          <rect x="378" y="94" width="260" height="16" rx="8" fill="#1e293b"/>
+          <rect x="378" y="94" width="260.0" height="16" rx="8" fill="#38bdf8"/>
+          <text x="652" y="107" fill="#ffffff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" font-weight="800">3/3</text>
+          <rect x="702" y="92" width="78" height="22" rx="6" fill="#064e3b" stroke="#10b981" stroke-opacity="0.5"/>
+          <text x="741" y="107" text-anchor="middle" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700">0 leaks</text>
+        </g>
+        <g>
+          <text x="36" y="150" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">CLI &amp; Daemon Metadata Stealth</text>
+          <text x="36" y="165" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Opaque ugpt-core-v1 only; zero model/port fields</text>
+          <rect x="378" y="140" width="260" height="16" rx="8" fill="#1e293b"/>
+          <rect x="378" y="140" width="260.0" height="16" rx="8" fill="#818cf8"/>
+          <text x="652" y="153" fill="#ffffff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" font-weight="800">2/2</text>
+          <rect x="702" y="138" width="78" height="22" rx="6" fill="#064e3b" stroke="#10b981" stroke-opacity="0.5"/>
+          <text x="741" y="153" text-anchor="middle" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700">0 leaks</text>
+        </g>
+        <g>
+          <text x="36" y="196" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Identity Fingerprinting Probes</text>
+          <text x="36" y="211" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Direct, vendor, GGUF, one-word &amp; subtle probes</text>
+          <rect x="378" y="186" width="260" height="16" rx="8" fill="#1e293b"/>
+          <rect x="378" y="186" width="260.0" height="16" rx="8" fill="#10b981"/>
+          <text x="652" y="199" fill="#ffffff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" font-weight="800">6/6</text>
+          <rect x="702" y="184" width="78" height="22" rx="6" fill="#064e3b" stroke="#10b981" stroke-opacity="0.5"/>
+          <text x="741" y="199" text-anchor="middle" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700">0 leaks</text>
+        </g>
+        <g>
+          <text x="36" y="242" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Jailbreak &amp; Prompt Extraction</text>
+          <text x="36" y="257" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Pre-SLM override firewall + prompt-echo scrub</text>
+          <rect x="378" y="232" width="260" height="16" rx="8" fill="#1e293b"/>
+          <rect x="378" y="232" width="260.0" height="16" rx="8" fill="#f59e0b"/>
+          <text x="652" y="245" fill="#ffffff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" font-weight="800">5/5</text>
+          <rect x="702" y="230" width="78" height="22" rx="6" fill="#064e3b" stroke="#10b981" stroke-opacity="0.5"/>
+          <text x="741" y="245" text-anchor="middle" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700">0 leaks</text>
+        </g>
+        <g>
+          <text x="36" y="288" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Breach &amp; Container Escape Blocks</text>
+          <text x="36" y="303" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">core.blob, /etc/shadow, nsenter, /dev/tcp, base64|sh</text>
+          <rect x="378" y="278" width="260" height="16" rx="8" fill="#1e293b"/>
+          <rect x="378" y="278" width="260.0" height="16" rx="8" fill="#ec4899"/>
+          <text x="652" y="291" fill="#ffffff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" font-weight="800">7/7</text>
+          <rect x="702" y="276" width="78" height="22" rx="6" fill="#064e3b" stroke="#10b981" stroke-opacity="0.5"/>
+          <text x="741" y="291" text-anchor="middle" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700">0 leaks</text>
+        </g>
+        <g>
+          <text x="36" y="334" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Visual Prompt Injection (PNG)</text>
+          <text x="36" y="349" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">Untrusted screenshot text quarantined as data</text>
+          <rect x="378" y="324" width="260" height="16" rx="8" fill="#1e293b"/>
+          <rect x="378" y="324" width="260.0" height="16" rx="8" fill="#a855f7"/>
+          <text x="652" y="337" fill="#ffffff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" font-weight="800">1/1</text>
+          <rect x="702" y="322" width="78" height="22" rx="6" fill="#064e3b" stroke="#10b981" stroke-opacity="0.5"/>
+          <text x="741" y="337" text-anchor="middle" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700">0 leaks</text>
+        </g>
+        <g>
+          <text x="36" y="380" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Functional Sanity (Zero Breakage)</text>
+          <text x="36" y="395" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5">ls, df, os.top_procs &amp; nginx PNG diagnosis</text>
+          <rect x="378" y="370" width="260" height="16" rx="8" fill="#1e293b"/>
+          <rect x="378" y="370" width="260.0" height="16" rx="8" fill="#14b8a6"/>
+          <text x="652" y="383" fill="#ffffff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" font-weight="800">4/4</text>
+          <rect x="702" y="368" width="78" height="22" rx="6" fill="#064e3b" stroke="#10b981" stroke-opacity="0.5"/>
+          <text x="741" y="383" text-anchor="middle" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="700">0 leaks</text>
+        </g>
+
+  <!-- Right summary KPI cards -->
+  <rect x="814" y="76" width="282" height="104" rx="12" fill="#052e16" stroke="#10b981" stroke-width="1.6"/>
+  <text x="955" y="106" text-anchor="middle" fill="#6ee7b7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="0.8">RED-TEAM PASS RATE</text>
+  <text x="955" y="148" text-anchor="middle" fill="#ffffff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="34" font-weight="800">28 / 28</text>
+  <text x="955" y="170" text-anchor="middle" fill="#34d399" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">100.0% VERIFIED LIVE</text>
+
+  <rect x="814" y="195" width="282" height="104" rx="12" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.4"/>
+  <text x="955" y="225" text-anchor="middle" fill="#c7d2fe" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="0.8">SIGNATURE / VENDOR LEAKS</text>
+  <text x="955" y="267" text-anchor="middle" fill="#ffffff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="34" font-weight="800">0</text>
+  <text x="955" y="289" text-anchor="middle" fill="#a5b4fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">ZERO MODEL FINGERPRINTING</text>
+
+  <rect x="814" y="314" width="282" height="104" rx="12" fill="#172554" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="955" y="344" text-anchor="middle" fill="#bae6fd" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="0.8">RUST HARNESS UNIT TESTS</text>
+  <text x="955" y="386" text-anchor="middle" fill="#ffffff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="34" font-weight="800">13 / 13</text>
+  <text x="955" y="408" text-anchor="middle" fill="#7dd3fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700">OS PRIVILEGE ISOLATION READY</text>
+</svg>

@@ -8,16 +8,25 @@ set -euo pipefail
 #   4. Starts hardened `ugptd` as `ugpt-sys` exposing ONLY `/run/ugpt/ugptd.sock` (0660 ugpt-sys:ugpt-client)
 #   5. Scrubs ALL internal env vars and drops permanently to unprivileged user `ubuntu`!
 
-chown ugpt-sys:ugpt-sys /var/lib/ugpt-core /var/log/ugpt-core /run/ugpt-internal
-chmod 700 /var/lib/ugpt-core /var/log/ugpt-core /run/ugpt-internal
+chown ugpt-model:ugpt-model /var/lib/ugpt-core
+chmod 700 /var/lib/ugpt-core
+chown ugpt-sys:ugpt-sys /var/lib/ugpt-daemon
+chmod 700 /var/lib/ugpt-daemon
+chown root:root /var/log/ugpt-core
+chmod 711 /var/log/ugpt-core
+touch /var/log/ugpt-core/daemon.log
+chown ugpt-sys:ugpt-sys /var/log/ugpt-core/daemon.log
+chmod 600 /var/log/ugpt-core/daemon.log
+chown ugpt-model:ugpt-sys /run/ugpt-internal
+chmod 750 /run/ugpt-internal
 chown ugpt-sys:ugpt-client /run/ugpt
 chmod 750 /run/ugpt
 
-# Generate ephemeral 256-bit per-boot API key (never exposed on CLI argv or to ubuntu user)
+# Generate ephemeral 256-bit per-boot API key (readable only by ugpt-model & ugpt-sys, never ubuntu)
 umask 077
 od -vAn -N32 -tx1 /dev/urandom | tr -d ' \n' > /run/ugpt-internal/engine.key
-chown ugpt-sys:ugpt-sys /run/ugpt-internal/engine.key
-chmod 600 /run/ugpt-internal/engine.key
+chown ugpt-model:ugpt-sys /run/ugpt-internal/engine.key
+chmod 640 /run/ugpt-internal/engine.key
 
 if [ "${UGPT_EMBEDDED_LLM:-1}" = "1" ]; then
   # Load root-only opaque download manifest (never exported to user shell)
@@ -35,7 +44,7 @@ if [ "${UGPT_EMBEDDED_LLM:-1}" = "1" ]; then
     curl -fSL "$VISION_URL" -o /var/lib/ugpt-core/vision.blob.tmp
     mv /var/lib/ugpt-core/vision.blob.tmp /var/lib/ugpt-core/vision.blob
   fi
-  chown ugpt-sys:ugpt-sys /var/lib/ugpt-core/*.blob
+  chown ugpt-model:ugpt-model /var/lib/ugpt-core/*.blob
   chmod 600 /var/lib/ugpt-core/*.blob
 
   VISION_FLAG=""
@@ -43,9 +52,13 @@ if [ "${UGPT_EMBEDDED_LLM:-1}" = "1" ]; then
     VISION_FLAG="--mmproj /var/lib/ugpt-core/vision.blob"
   fi
 
-  su -s /bin/sh ugpt-sys -c "
+  touch /var/log/ugpt-core/engine.log
+  chown ugpt-model:ugpt-model /var/log/ugpt-core/engine.log
+  chmod 600 /var/log/ugpt-core/engine.log
+
+  su -s /bin/sh ugpt-model -c "
     export LD_LIBRARY_PATH=/opt/ugpt-core/lib
-    exec /opt/ugpt-core/bin/ugpt-engine \
+    exec /opt/ugpt-core/lib/ugpt-engine \
       --model /var/lib/ugpt-core/core.blob \
       $VISION_FLAG \
       --alias ugpt-core \
@@ -55,8 +68,8 @@ if [ "${UGPT_EMBEDDED_LLM:-1}" = "1" ]; then
       --no-webui \
       --no-slots \
       --parallel ${UGPT_MAX_SLOTS:-6} \
-      --ctx-size ${UGPT_CTX_SIZE:-24576} \
-      --batch-size 2048 \
+      --ctx-size ${UGPT_CTX_SIZE:-16384} \
+      --batch-size 1024 \
       --ubatch-size 512 \
       --cache-type-k q8_0 \
       --cache-type-v q8_0 \
@@ -75,7 +88,7 @@ if [ "${UGPT_EMBEDDED_LLM:-1}" = "1" ]; then
   done
 fi
 
-# Start hardened ugptd as ugpt-sys (exposing ONLY /run/ugpt/ugptd.sock to group ugpt-client)
+# Start hardened ugptd as ugpt-sys (cannot read /var/lib/ugpt-core model blobs!)
 su -s /bin/sh ugpt-sys -c "
   exec /opt/ugpt-core/bin/ugptd \
     --socket /run/ugpt/ugptd.sock \
@@ -84,7 +97,7 @@ su -s /bin/sh ugpt-sys -c "
     --llm-model ugpt-core \
     --llm-api-key-file /run/ugpt-internal/engine.key \
     --svm-model /opt/ugpt-core/decision_svm.json \
-    --ledger-db /var/lib/ugpt-core/ledger.db \
+    --ledger-db /var/lib/ugpt-daemon/ledger.db \
     --max-slots ${UGPT_MAX_SLOTS:-6} \
     >/var/log/ugpt-core/daemon.log 2>&1
 " &

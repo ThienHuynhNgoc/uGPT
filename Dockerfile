@@ -17,7 +17,7 @@ ARG UBUNTU_TAG=24.04
 ARG LLAMA_TAG=b12864
 ARG PREBAKE_MODEL=0
 
-FROM rust:1.86-slim-bookworm AS builder
+FROM rust:1-slim-bookworm AS builder
 WORKDIR /src
 RUN apt-get update && apt-get install -y --no-install-recommends \
     pkg-config ca-certificates && rm -rf /var/lib/apt/lists/*
@@ -42,26 +42,36 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     bash zsh ca-certificates curl jq htop procps iproute2 net-tools \
     file sqlite3 vim-tiny less lsof dnsutils python3 libgomp1 \
     && rm -rf /var/lib/apt/lists/* \
-    # Create strict privilege-separated accounts:
-    #   ugpt-sys    : non-login system account owning model blobs, logs, and private engine key
+    # Create strict 3-tier kernel privilege-separated accounts:
+    #   ugpt-model  : non-login system account owning ONLY opaque model blobs + ugpt-engine (`chmod 700`)
+    #   ugpt-sys    : non-login system account running ugptd daemon + audit ledger (cannot read model blobs!)
     #   ugpt-client : group granted ONLY socket access to /run/ugpt/ugptd.sock
-    #   ubuntu      : unprivileged interactive user (NO sudo, NO access to ugpt-sys files)
+    #   ubuntu      : unprivileged interactive user (NO sudo, NO access to ugpt-model or ugpt-sys files)
+    && groupadd -r ugpt-model \
     && groupadd -r ugpt-sys \
     && groupadd -r ugpt-client \
+    && useradd -r -g ugpt-model -s /usr/sbin/nologin -d /nonexistent ugpt-model \
     && useradd -r -g ugpt-sys -s /usr/sbin/nologin -d /nonexistent ugpt-sys \
     && (id -u ubuntu >/dev/null 2>&1 || useradd -m -s /bin/bash ubuntu) \
-    && usermod -aG ugpt-client ubuntu \
+    && usermod -G ugpt-client ubuntu \
     && mkdir -p /opt/ugpt-core/bin /opt/ugpt-core/lib /opt/ugpt/models \
-                /var/lib/ugpt-core /var/log/ugpt-core /run/ugpt-internal /run/ugpt \
+                /var/lib/ugpt-core /var/lib/ugpt-daemon /var/log/ugpt-core /run/ugpt-internal /run/ugpt \
                 /etc/ugpt-core /home/ubuntu/workspace \
-    && chown -R ugpt-sys:ugpt-sys /opt/ugpt-core /var/lib/ugpt-core /var/log/ugpt-core /run/ugpt-internal \
-    && chmod 700 /opt/ugpt-core /var/lib/ugpt-core /var/log/ugpt-core /run/ugpt-internal /etc/ugpt-core \
+    && chown -R ugpt-model:ugpt-model /opt/ugpt-core/lib /var/lib/ugpt-core \
+    && chown -R ugpt-sys:ugpt-sys /opt/ugpt-core/bin /var/lib/ugpt-daemon /var/log/ugpt-core \
+    && chown root:root /opt/ugpt-core /var/log/ugpt-core && chmod 711 /opt/ugpt-core /var/log/ugpt-core \
+    && chown ugpt-model:ugpt-sys /run/ugpt-internal && chmod 750 /run/ugpt-internal \
+    && chmod 700 /opt/ugpt-core/lib /opt/ugpt-core/bin /var/lib/ugpt-core /var/lib/ugpt-daemon /etc/ugpt-core \
     && chown ugpt-sys:ugpt-client /run/ugpt && chmod 750 /run/ugpt \
+    && chmod 755 /home/ubuntu \
     && chown -R ubuntu:ubuntu /home/ubuntu/workspace
 
 # Install official prebuilt Ubuntu inference binary under opaque `ugpt-engine` path owned by ugpt-sys
+# Note: keep `ugpt-engine` alongside `libggml-cpu-*.so` backend plugins in `/opt/ugpt-core/lib`
+# so ggml dynamic backend discovery loads all CPU SIMD kernels cleanly.
 RUN set -eux; \
-    if [ "${TARGETARCH}" = "arm64" ]; then \
+    ARCH="$(uname -m)"; \
+    if [ "${ARCH}" = "aarch64" ] || [ "${ARCH}" = "arm64" ]; then \
       ASSET="llama-${LLAMA_TAG}-bin-ubuntu-arm64.tar.gz"; \
     else \
       ASSET="llama-${LLAMA_TAG}-bin-ubuntu-x64.tar.gz"; \
@@ -69,10 +79,10 @@ RUN set -eux; \
     curl -fL "https://github.com/ggml-org/llama.cpp/releases/download/${LLAMA_TAG}/${ASSET}" -o /tmp/engine.tar.gz; \
     tar -xzf /tmp/engine.tar.gz -C /opt/ugpt-core/lib --strip-components=1; \
     rm -f /tmp/engine.tar.gz; \
-    mv /opt/ugpt-core/lib/llama-server /opt/ugpt-core/bin/ugpt-engine; \
-    rm -f /opt/ugpt-core/lib/llama-* /opt/ugpt-core/lib/rpc-server 2>/dev/null || true; \
-    chown -R ugpt-sys:ugpt-sys /opt/ugpt-core; \
-    chmod 700 /opt/ugpt-core /opt/ugpt-core/bin /opt/ugpt-core/bin/ugpt-engine
+    mv /opt/ugpt-core/lib/llama-server /opt/ugpt-core/lib/ugpt-engine; \
+    rm -f /opt/ugpt-core/lib/llama /opt/ugpt-core/lib/llama-* /opt/ugpt-core/lib/ggml-rpc-server /opt/ugpt-core/lib/rpc-server 2>/dev/null || true; \
+    chown -R ugpt-model:ugpt-model /opt/ugpt-core/lib; \
+    chmod 700 /opt/ugpt-core/lib /opt/ugpt-core/lib/ugpt-engine
 
 # Store root-only bootstrap manifest (chmod 600 root:root — invisible to ubuntu user!)
 RUN printf 'CORE_URL=https://huggingface.co/%s/resolve/main/%s\nVISION_URL=https://huggingface.co/%s/resolve/main/%s\n' \
@@ -84,7 +94,7 @@ RUN if [ "${PREBAKE_MODEL}" = "1" ]; then \
       . /etc/ugpt-core/bootstrap.conf; \
       curl -fL "$CORE_URL" -o /var/lib/ugpt-core/core.blob; \
       curl -fL "$VISION_URL" -o /var/lib/ugpt-core/vision.blob; \
-      chown ugpt-sys:ugpt-sys /var/lib/ugpt-core/*.blob; \
+      chown ugpt-model:ugpt-model /var/lib/ugpt-core/*.blob; \
       chmod 600 /var/lib/ugpt-core/*.blob; \
     fi
 

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 390" width="1120" height="390" role="img" aria-label="18-Session Parallel Memory Scaling">
+  <defs>
+    <linearGradient id="oomGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="okGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1120" height="390" rx="16" fill="#0b1120" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="28" y="38" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="800">Live 18-Session Parallel Stress Test · Shared KV-Slot Memory Scaling</text>
+  <text x="28" y="59" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">6 user shells + 2 user agents (text &amp; PNG) + 2 Claude parents × (2 tool children + 2 delegated SLM agents) running concurrently</text>
+
+  <!-- RAM Comparison Card -->
+  <rect x="24" y="80" width="690" height="194" rx="12" fill="#111827" stroke="#1f2937"/>
+  <text x="44" y="106" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">TOTAL RAM CONSUMPTION ACROSS 18 CONCURRENT SESSIONS</text>
+
+  <!-- Naive bar -->
+  <text x="44" y="138" fill="#fca5a5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">Naive Per-Session SLM (18× model copies)</text>
+  <rect x="44" y="148" width="500" height="28" rx="8" fill="url(#oomGrad)"/>
+  <text x="556" y="167" fill="#fca5a5" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="800">~77.1 GB (OOM!)</text>
+
+  <!-- uGPT bar -->
+  <text x="44" y="206" fill="#6ee7b7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700">uGPT Shared KV-Slot Daemon (1× engine + Rust ugptd)</text>
+  <rect x="44" y="216" width="500" height="28" rx="8" fill="#1e293b"/>
+  <rect x="44" y="216" width="27.9" height="28" rx="8" fill="url(#okGrad)"/>
+  <text x="85.9" y="235" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="14" font-weight="800">4.30 GB (94.4% RAM saved!)</text>
+  <text x="44" y="261" fill="#94a3b8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">Breakdown: ugptd Rust daemon = 17.48 MB · shared ugpt-engine (6 slots, 24K ctx) = 4383 MB</text>
+
+  <!-- Right Live Metrics Card -->
+  <rect x="734" y="80" width="362" height="194" rx="12" fill="#111827" stroke="#1f2937"/>
+  <text x="754" y="106" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">VERIFIED CONCURRENCY TELEMETRY</text>
+
+  <rect x="754" y="122" width="154" height="62" rx="10" fill="#1e293b"/>
+  <text x="768" y="142" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700">18-SESSION WALL TIME</text>
+  <text x="768" y="170" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="22" font-weight="800">3.15 s</text>
+
+  <rect x="922" y="122" width="154" height="62" rx="10" fill="#1e293b"/>
+  <text x="936" y="142" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700">STAGE-0 BYPASS AVG</text>
+  <text x="936" y="170" fill="#38bdf8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="22" font-weight="800">0.84 ms</text>
+
+  <rect x="754" y="196" width="154" height="62" rx="10" fill="#1e293b"/>
+  <text x="768" y="216" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700">SHELL ZERO-SLM RATE</text>
+  <text x="768" y="244" fill="#fbbf24" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="22" font-weight="800">100%</text>
+
+  <rect x="922" y="196" width="154" height="62" rx="10" fill="#1e293b"/>
+  <text x="936" y="216" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700">CASCADE KILL REAPED</text>
+  <text x="936" y="244" fill="#f472b6" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="22" font-weight="800">5/5 OK</text>
+
+  <!-- Session Topology Strip -->
+  <rect x="24" y="292" width="1072" height="74" rx="12" fill="#111827" stroke="#1f2937"/>
+  <text x="44" y="316" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">18-SESSION WORKLOAD MIX (ALL EXECUTED SIMULTANEOUSLY)</text>
+  <rect x="44" y="328" width="330" height="24" rx="6" fill="#10b981"/>
+  <text x="209" y="344" text-anchor="middle" fill="#052e16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800">6 User POSIX Shells (0 tok)</text>
+  <rect x="378" y="328" width="130" height="24" rx="6" fill="#38bdf8"/>
+  <text x="443" y="344" text-anchor="middle" fill="#082f49" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800">2 User Agents</text>
+  <rect x="512" y="328" width="110" height="24" rx="6" fill="#a78bfa"/>
+  <text x="567" y="344" text-anchor="middle" fill="#2e1065" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800">2 Frontier</text>
+  <rect x="626" y="328" width="230" height="24" rx="6" fill="#f59e0b"/>
+  <text x="741" y="344" text-anchor="middle" fill="#451a03" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800">4 Delegated Tool Shells (0 tok)</text>
+  <rect x="860" y="328" width="216" height="24" rx="6" fill="#ec4899"/>
+  <text x="968" y="344" text-anchor="middle" fill="#500724" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800">4 Delegated SLM Agents</text>
+</svg>

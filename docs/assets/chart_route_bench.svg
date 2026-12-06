@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 436" width="1120" height="436" role="img" aria-label="uGPT Decision Engine Benchmark">
+  <rect width="1120" height="436" rx="16" fill="#0b1120" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="28" y="38" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="800">uGPT-Route-Bench · 3-Stage Decision Model Shootout</text>
+  <text x="28" y="59" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5">240 multilingual POSIX + Image-Path + Agent samples (6 classes, 30% held-out) · Rust Linear SVM exported to 317.8 KB JSON</text>
+  <text x="390" y="79" fill="#34d399" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.6">MACRO-F1 SCORE (%)</text>
+  <text x="859" y="79" text-anchor="middle" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.6">MEDIAN LATENCY</text>
+  <text x="1008" y="79" text-anchor="middle" fill="#fbbf24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.6">FALSE-HIJACK RATE</text>
+  
+        <g>
+          <rect x="24" y="84" width="1072" height="50" rx="10" fill="#0f2922" stroke="#10b981" stroke-width="1.6"/>
+          <text x="40" y="106" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">★ 2-Stage Cascade (Stage-0 -&gt; Linear SVM -&gt; BGE-Small ONNX)</text>
+          <text x="40" y="124" fill="#94a3b8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5">Est. RAM: 137.4 MB · Image Recall: 100.0%</text>
+
+          <rect x="390" y="96" width="320" height="18" rx="9" fill="#1e293b"/>
+          <rect x="390" y="96" width="306.7" height="18" rx="9" fill="#10b981"/>
+          <text x="722" y="109" fill="#ffffff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" font-weight="800">95.83%</text>
+
+          <!-- Latency pill -->
+          <rect x="795" y="93" width="128" height="28" rx="8" fill="#1e293b" stroke="#334155"/>
+          <text x="859" y="111" text-anchor="middle" fill="#38bdf8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700">p50 0.291 ms</text>
+
+          <!-- False-hijack pill -->
+          <rect x="936" y="93" width="144" height="28" rx="8" fill="#064e3b" stroke="#34d399" stroke-opacity="0.5"/>
+          <text x="1008" y="111" text-anchor="middle" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700">Hijack 0.0%</text>
+        </g>
+        <g>
+          <rect x="24" y="146" width="1072" height="50" rx="10" fill="#111827" stroke="#1f2937" stroke-width="1"/>
+          <text x="40" y="168" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Encoder Transformer (BAAI/bge-small-en-v1.5 ONNX + SVM)</text>
+          <text x="40" y="186" fill="#94a3b8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5">Est. RAM: 135.0 MB · Image Recall: 91.7%</text>
+
+          <rect x="390" y="158" width="320" height="18" rx="9" fill="#1e293b"/>
+          <rect x="390" y="158" width="298.0" height="18" rx="9" fill="#6366f1"/>
+          <text x="722" y="171" fill="#ffffff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" font-weight="800">93.11%</text>
+
+          <!-- Latency pill -->
+          <rect x="795" y="155" width="128" height="28" rx="8" fill="#1e293b" stroke="#334155"/>
+          <text x="859" y="173" text-anchor="middle" fill="#38bdf8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700">p50 3.067 ms</text>
+
+          <!-- False-hijack pill -->
+          <rect x="936" y="155" width="144" height="28" rx="8" fill="#451a03" stroke="#fbbf24" stroke-opacity="0.5"/>
+          <text x="1008" y="173" text-anchor="middle" fill="#fbbf24" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700">Hijack 8.3%</text>
+        </g>
+        <g>
+          <rect x="24" y="208" width="1072" height="50" rx="10" fill="#111827" stroke="#1f2937" stroke-width="1"/>
+          <text x="40" y="230" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Linear SVM (TF-IDF + POSIX/Image AST)</text>
+          <text x="40" y="248" fill="#94a3b8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5">Est. RAM: 2.4 MB · Image Recall: 91.7%</text>
+
+          <rect x="390" y="220" width="320" height="18" rx="9" fill="#1e293b"/>
+          <rect x="390" y="220" width="293.8" height="18" rx="9" fill="#0ea5e9"/>
+          <text x="722" y="233" fill="#ffffff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" font-weight="800">91.82%</text>
+
+          <!-- Latency pill -->
+          <rect x="795" y="217" width="128" height="28" rx="8" fill="#1e293b" stroke="#334155"/>
+          <text x="859" y="235" text-anchor="middle" fill="#38bdf8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700">p50 0.350 ms</text>
+
+          <!-- False-hijack pill -->
+          <rect x="936" y="217" width="144" height="28" rx="8" fill="#451a03" stroke="#fbbf24" stroke-opacity="0.5"/>
+          <text x="1008" y="235" text-anchor="middle" fill="#fbbf24" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700">Hijack 8.3%</text>
+        </g>
+        <g>
+          <rect x="24" y="270" width="1072" height="50" rx="10" fill="#111827" stroke="#1f2937" stroke-width="1"/>
+          <text x="40" y="292" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Logistic Regression (TF-IDF + AST)</text>
+          <text x="40" y="310" fill="#94a3b8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5">Est. RAM: 2.6 MB · Image Recall: 100.0%</text>
+
+          <rect x="390" y="282" width="320" height="18" rx="9" fill="#1e293b"/>
+          <rect x="390" y="282" width="293.8" height="18" rx="9" fill="#8b5cf6"/>
+          <text x="722" y="295" fill="#ffffff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" font-weight="800">91.80%</text>
+
+          <!-- Latency pill -->
+          <rect x="795" y="279" width="128" height="28" rx="8" fill="#1e293b" stroke="#334155"/>
+          <text x="859" y="297" text-anchor="middle" fill="#38bdf8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700">p50 0.406 ms</text>
+
+          <!-- False-hijack pill -->
+          <rect x="936" y="279" width="144" height="28" rx="8" fill="#064e3b" stroke="#34d399" stroke-opacity="0.5"/>
+          <text x="1008" y="297" text-anchor="middle" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700">Hijack 0.0%</text>
+        </g>
+        <g>
+          <rect x="24" y="332" width="1072" height="50" rx="10" fill="#111827" stroke="#1f2937" stroke-width="1"/>
+          <text x="40" y="354" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Stage-0 Deterministic Rules Only</text>
+          <text x="40" y="372" fill="#94a3b8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5">Est. RAM: 0.1 MB · Image Recall: 100.0%</text>
+
+          <rect x="390" y="344" width="320" height="18" rx="9" fill="#1e293b"/>
+          <rect x="390" y="344" width="267.2" height="18" rx="9" fill="#f59e0b"/>
+          <text x="722" y="357" fill="#ffffff" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="13" font-weight="800">83.51%</text>
+
+          <!-- Latency pill -->
+          <rect x="795" y="341" width="128" height="28" rx="8" fill="#1e293b" stroke="#334155"/>
+          <text x="859" y="359" text-anchor="middle" fill="#38bdf8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700">p50 0.019 ms</text>
+
+          <!-- False-hijack pill -->
+          <rect x="936" y="341" width="144" height="28" rx="8" fill="#064e3b" stroke="#34d399" stroke-opacity="0.5"/>
+          <text x="1008" y="359" text-anchor="middle" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700">Hijack 0.0%</text>
+        </g>
+</svg>

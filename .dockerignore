@@ -1,0 +1,10 @@
+.git
+.bin
+.venv*
+target
+eval/results
+docs
+*.gguf
+**/__pycache__
+.DS_Store
+

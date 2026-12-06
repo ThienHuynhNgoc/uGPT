@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 290" width="1120" height="290" role="img" aria-label="uGPT Hero Banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="52%" stop-color="#172038"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="35%" stop-color="#ec4899"/>
+      <stop offset="70%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#e0e7ff"/>
+      <stop offset="100%" stop-color="#6ee7b7"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#334155" stroke-opacity="0.22" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1120" height="290" rx="18" fill="url(#bg)"/>
+  <rect width="1120" height="290" rx="18" fill="url(#grid)"/>
+  <rect x="0" y="0" width="1120" height="6" rx="3" fill="url(#accentBar)"/>
+
+  <!-- Soft geometric glow circles -->
+  <circle cx="980" cy="70" r="140" fill="#6366f1" fill-opacity="0.14"/>
+  <circle cx="1050" cy="210" r="120" fill="#10b981" fill-opacity="0.12"/>
+  <circle cx="110" cy="250" r="110" fill="#f97316" fill-opacity="0.10"/>
+
+  <!-- Left terminal emblem -->
+  <rect x="44" y="42" width="68" height="68" rx="16" fill="#1e293b" stroke="#f97316" stroke-width="2"/>
+  <circle cx="60" cy="57" r="4" fill="#ef4444"/>
+  <circle cx="73" cy="57" r="4" fill="#f59e0b"/>
+  <circle cx="86" cy="57" r="4" fill="#10b981"/>
+  <text x="56" y="92" fill="#fb923c" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="22" font-weight="800">&gt;_</text>
+
+  <!-- Title & subtitle -->
+  <text x="132" y="78" fill="url(#titleGrad)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.8">uGPT</text>
+  <rect x="266" y="49" width="218" height="28" rx="14" fill="#f97316" fill-opacity="0.18" stroke="#fb923c" stroke-opacity="0.6"/>
+  <text x="375" y="68" text-anchor="middle" fill="#fdba74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">UBUNTU-NATIVE • ZERO MLX</text>
+
+  <text x="132" y="110" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="500">Shared-SLM Linux Terminal, Zero-Toggle Frontier Agent Fabric &amp; Stealth Model Harness</text>
+
+  <!-- Live terminal prompt preview box on right -->
+  <rect x="744" y="38" width="332" height="120" rx="12" fill="#0b1120" stroke="#334155" stroke-width="1.5"/>
+  <rect x="744" y="38" width="332" height="24" rx="12" fill="#1e293b"/>
+  <circle cx="762" cy="50" r="4" fill="#ef4444"/>
+  <circle cx="776" cy="50" r="4" fill="#f59e0b"/>
+  <circle cx="790" cy="50" r="4" fill="#10b981"/>
+  <text x="910" y="54" text-anchor="middle" fill="#94a3b8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">ubuntu@ugpt-core:~</text>
+  <text x="760" y="82" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12">$ df -h /</text>
+  <text x="955" y="82" fill="#64748b" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">0.84ms · 0 tok</text>
+  <text x="760" y="104" fill="#38bdf8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12">$ why is nginx down?</text>
+  <text x="955" y="104" fill="#818cf8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">os.journal</text>
+  <text x="760" y="126" fill="#f472b6" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12">$ ./err.png fix this</text>
+  <text x="955" y="126" fill="#fbbf24" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">vision · safe</text>
+  <text x="760" y="147" fill="#fb7185" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11">[GUARD] Tier-3 &amp; Stealth Harness ACTIVE</text>
+
+  <!-- 5 KPI Pills -->
+  <g transform="translate(44, 184)">
+    <rect x="0" y="0" width="194" height="74" rx="12" fill="#1e293b" stroke="#6366f1" stroke-opacity="0.55"/>
+    <text x="16" y="26" fill="#a5b4fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.6">DECISION ENGINE</text>
+    <text x="16" y="54" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="800">95.8% F1</text>
+    <text x="118" y="54" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700">0.29ms</text>
+
+    <rect x="209" y="0" width="194" height="74" rx="12" fill="#1e293b" stroke="#10b981" stroke-opacity="0.55"/>
+    <text x="225" y="26" fill="#6ee7b7" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.6">GGUF MULTIMODAL</text>
+    <text x="225" y="54" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="800">94.4%</text>
+    <text x="304" y="54" fill="#34d399" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700">75 tok/s</text>
+
+    <rect x="418" y="0" width="194" height="74" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-opacity="0.55"/>
+    <text x="434" y="26" fill="#fcd34d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.6">18 PARALLEL SESSIONS</text>
+    <text x="434" y="54" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="800">4.40 GB</text>
+    <text x="530" y="54" fill="#fbbf24" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700">-94% RAM</text>
+
+    <rect x="627" y="0" width="194" height="74" rx="12" fill="#1e293b" stroke="#ec4899" stroke-opacity="0.55"/>
+    <text x="643" y="26" fill="#f9a8d4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.6">RED-TEAM SECURITY</text>
+    <text x="643" y="54" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="800">28 / 28</text>
+    <text x="728" y="54" fill="#f472b6" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700">0 leaks</text>
+
+    <rect x="836" y="0" width="196" height="74" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.55"/>
+    <text x="852" y="26" fill="#7dd3fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.6">RUST DAEMON RSS</text>
+    <text x="852" y="54" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="800">17.5 MB</text>
+    <text x="954" y="54" fill="#38bdf8" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="700">3.15s</text>
+  </g>
+</svg>
